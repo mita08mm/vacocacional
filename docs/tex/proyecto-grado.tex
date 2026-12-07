@@ -1,0 +1,1430 @@
+\documentclass[12pt, letterpaper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[spanish, es-tabla, es-noshorthands, es-nolists]{babel}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hanging}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% Títulos: capítulos centrados en una línea ("CAPÍTULO 1. MARCO CONTEXTUAL")
+\titleformat{\chapter}[block]{\centering\bfseries\large}{\MakeUppercase{\chaptername}~\thechapter.}{0.5em}{}
+\titleformat{name=\chapter, numberless}[block]{\centering\bfseries\large}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\itshape\normalsize}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% Tablas y figuras al estilo APA 7: número en negrita, título en cursiva debajo, nota al pie
+\captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright,
+  singlelinecheck=false, skip=6pt}
+\captionsetup[longtable]{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright,
+  singlelinecheck=false}
+\newcommand{\nota}[1]{\par{\small\setstretch{1.0}\raggedright\noindent\textit{Nota.} #1\par}\medskip}
+\setlength{\LTpre}{14pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{J}[1]{>{\arraybackslash}p{#1}}
+
+% Citas en bloque (APA): sin sangría de primera línea, interlineado sencillo
+\renewenvironment{quote}{\list{}{\leftmargin=1.27cm\rightmargin=0pt}\item\relax\setstretch{1.0}}{\endlist}
+
+% Partes del documento que el autor aún debe completar
+\newcommand{\pendiente}[1]{\par\noindent{\color{red!70!black}\textbf{[Pendiente:} #1\textbf{]}}\par}
+
+\setlist{itemsep=2pt, topsep=4pt}
+
+% Numeración corrida de tablas y figuras (Tabla 1, Tabla 2, ..., Figura 1), como en el original
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+\begin{document}
+
+\begin{titlepage}
+\noindent\begin{minipage}[c]{0.2\textwidth}
+\includegraphics[width=2.8cm]{img/logo-umss.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\centering
+\textit{Universidad Mayor de San Simón}\\[4pt]
+\textit{Facultad de Humanidades y Ciencias de la Educación}\\[4pt]
+\textit{Carrera de Ciencias de la Educación}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\textwidth}
+\raggedleft
+\includegraphics[width=3.2cm]{img/logo-carrera.png}
+\end{minipage}
+
+\vspace*{\fill}
+\begin{center}
+\begin{minipage}{0.9\textwidth}
+\centering\setstretch{1.3}
+{\large\bfseries Desarrollo de una plataforma integral en línea para apoyar el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón\par}
+\end{minipage}
+\end{center}
+\vspace*{\fill}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textbf{Materia:} & Laboratorio de Trabajo de Grado I \\[4pt]
+\textbf{Estudiante:} & Jose Daniel Queteguri Sanjinez \\[4pt]
+\textbf{Docente:} & Ledezma Cabrera Zenón \\
+\end{tabular}
+\end{center}
+
+\vspace*{\fill}
+\begin{center}
+Cochabamba -- Bolivia
+\end{center}
+\end{titlepage}
+
+\renewcommand{\contentsname}{Índice}
+\begin{spacing}{1.0}
+\tableofcontents
+\end{spacing}
+
+\chapter*{INTRODUCCIÓN}
+\addcontentsline{toc}{chapter}{INTRODUCCIÓN}
+
+La orientación vocacional y profesional acompaña a las personas en el reconocimiento de sus intereses, aptitudes y características personales, y adquiere especial importancia durante la transición de la educación secundaria hacia la educación superior, momento en el que los estudiantes deben elegir una carrera. En Bolivia, esta decisión involucra a una cantidad considerable de jóvenes: durante la gestión 2024, un total de 183.496 estudiantes recibieron su diploma de bachiller (Ministerio de Educación, 2025, p. 92). Sin embargo, el acceso a la orientación especializada todavía es limitado; en el estudio de Quispe Mamani y Saucedo Mamani (2025), solo el 38 \% de los estudiantes recibió orientación vocacional durante el último año de secundaria.
+
+En la Universidad Mayor de San Simón, el Gabinete Psicopedagógico (GAP) de la Carrera de Ciencias de la Educación ofrece, entre otros servicios, orientación vocacional y profesional a estudiantes y jóvenes a partir de los 16 años. Este servicio se desarrolla de manera presencial, en modalidad individual o grupal, y se apoya en pruebas vocacionales aplicadas en formato impreso, cuya corrección, procesamiento de resultados y elaboración de informes se realizan de forma manual.
+
+El diagnóstico situacional, realizado mediante entrevistas a practicantes y a la auxiliar de extensión de Psicopedagogía, permitió identificar el problema que da origen al presente Proyecto de Grado: dificultades en la aplicación de pruebas vocacionales, demoras y posibles errores en la corrección y el procesamiento de resultados, así como limitaciones en el acceso a información profesiográfica actualizada.
+
+Frente a esta situación, el proyecto tiene como objetivo diseñar una plataforma integral en línea que apoye el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico, mediante la integración de herramientas digitales para la aplicación de pruebas, el procesamiento de resultados, la gestión de expedientes e informes y el seguimiento de los orientados. La propuesta parte de un principio que se mantiene a lo largo de todo el documento: la plataforma se concibe como un recurso de apoyo al trabajo profesional y no como su sustituto. El cálculo de las puntuaciones puede automatizarse, pero la interpretación de los resultados y la formulación de recomendaciones permanecen bajo la responsabilidad del profesional orientador.
+
+La pertinencia de la propuesta se sustenta en la normativa boliviana que reconoce el derecho a la educación, promueve el uso de las tecnologías de información y comunicación y protege los datos personales, así como en el propio Proyecto Gabinete Psicopedagógico, que contempla la integración de tecnologías digitales para ampliar el alcance de sus servicios (Aguilar Apaza y Valencia Teran, 2024, p. 14). Al mismo tiempo, esta normativa establece condiciones que el diseño debe respetar, en particular la confidencialidad de la información de los orientados y los derechos de autor de los instrumentos de evaluación.
+
+El documento se organiza en cuatro capítulos. El primero, Marco contextual, presenta los antecedentes de investigación internacionales, nacionales y locales, el marco legal, el marco social y el contexto de la unidad de planificación. El segundo, Fundamentación teórica, desarrolla los conceptos, enfoques y factores de la orientación vocacional y profesional, los instrumentos de evaluación y la información profesiográfica, además de la gestión de servicios psicopedagógicos mediante plataformas digitales y sus consideraciones éticas, técnicas y de confidencialidad. El tercero, Diagnóstico situacional, describe el problema, su justificación, los objetivos y el diseño metodológico del diagnóstico, y presenta el análisis de las entrevistas organizado en siete categorías junto con las conclusiones diagnósticas. El cuarto, Diseño y planificación del proyecto, expone la denominación, naturaleza, finalidad y objetivos del proyecto, así como los elementos de su planificación, administración, factibilidad y evaluación. Finalmente, se incluyen las referencias bibliográficas y los anexos.
+
+\chapter{MARCO CONTEXTUAL}
+
+\section{Antecedentes de investigación sobre el problema}
+
+La orientación vocacional y profesional forma parte de los procesos educativos que ayudan a las personas a reconocer sus intereses, aptitudes, habilidades y aspiraciones, brindándoles mayores elementos para tomar decisiones sobre su futuro académico y profesional. Su importancia se hace más evidente durante la transición de la educación secundaria hacia la educación superior, momento en el que los estudiantes deben elegir una carrera tomando en cuenta sus características personales y las oportunidades de formación que existen en su entorno.
+
+El uso de las tecnologías de la información y la comunicación en el ámbito educativo ha abierto nuevas posibilidades para desarrollar los procesos de orientación vocacional y profesional. Entre ellas se encuentran las plataformas digitales que permiten aplicar instrumentos de evaluación, registrar respuestas, procesar resultados y consultar información sobre carreras profesionales. Estos recursos pueden facilitar determinadas actividades que forman parte del trabajo de los profesionales encargados de la orientación (Chacha Molina y Cabezas Miranda, 2021; Sanginés Vicuña, 2023).
+
+En este contexto, la revisión de antecedentes permite conocer experiencias relacionadas con la problemática que se pretende estudiar en el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón. Para ello, se recuperan investigaciones internacionales y nacionales, además de experiencias institucionales locales, cuyos aportes servirán como referentes para el diseño de una plataforma integral en línea que apoye los procedimientos de orientación vocacional y profesional.
+
+\subsection{Antecedentes internacionales}
+
+En Ecuador, Chacha Molina y Cabezas Miranda (2021) realizaron un trabajo de titulación denominado Desarrollo de una plataforma informática para el análisis y estudio de orientación vocacional y profesional en la Universidad Politécnica Salesiana. La investigación surgió de la necesidad de contar con una herramienta tecnológica que facilitara la recopilación y el procesamiento de la información obtenida mediante evaluaciones psicométricas.
+
+Los autores buscaron automatizar el registro de respuestas y la presentación de resultados, ofreciendo también a los investigadores la posibilidad de modificar los instrumentos empleados en sus estudios. Para organizar el desarrollo del sistema recurrieron a la metodología SCRUM.
+
+Entre los resultados reportados, se destaca la agilización del cálculo de la afinidad profesional mediante procedimientos informáticos. La aplicación fue alojada en un servidor en la nube, lo que permitió su funcionamiento en un entorno web (Chacha Molina y Cabezas Miranda, 2021).
+
+Esta experiencia guarda relación con dos componentes del presente Proyecto de Grado: la aplicación digital de pruebas vocacionales y el procesamiento de sus resultados. Su revisión permite considerar distintas formas de organizar el registro de respuestas y la calificación de instrumentos, disminuyendo la cantidad de operaciones que deben efectuarse manualmente.
+
+Sin embargo, es necesario diferenciar el cálculo de las puntuaciones de su interpretación psicopedagógica. En el caso del Gabinete Psicopedagógico de la UMSS, la plataforma se plantea como un recurso que facilite el trabajo del profesional responsable, quien deberá analizar los resultados y formular recomendaciones vocacionales de acuerdo con las características de cada orientado.
+
+Otra investigación realizada en Ecuador de Sanginés Vicuña (2023), de la Universidad Técnica Particular de Loja, titulada Diseño e implementación de una aplicación web responsive que permita automatizar el proceso de orientación vocacional y promoción de carreras universitarias en Ecuador para estudiantes secundarios en Riobamba.
+
+El autor centró su trabajo en estudiantes de educación secundaria que se encontraban próximos a elegir una carrera universitaria. Para atender esta necesidad, diseñó una aplicación que reúne pruebas vocacionales y materiales de orientación destinados a informar a los jóvenes sobre diferentes alternativas académicas.
+
+Durante la construcción del sistema empleó la metodología SCRUM y prestó atención a la organización, mantenimiento y adaptación de la aplicación a distintos dispositivos. Como producto del trabajo presentó una herramienta web que facilita la consulta de recursos de orientación vocacional (Sanginés Vicuña, 2023).
+
+Uno de los aspectos que sobresale en esta investigación es la posibilidad de reunir la evaluación vocacional y la información sobre carreras profesionales en un mismo espacio digital. Esta característica coincide con la propuesta dirigida al Gabinete Psicopedagógico, donde se busca que los orientados, además de conocer los resultados de sus evaluaciones, tengan acceso a información relacionada con las recomendaciones emitidas por el profesional.
+
+La adaptación de la plataforma a diferentes dispositivos también representa un aspecto que podría tomarse en cuenta durante el diseño de la propuesta. Contar con una herramienta accesible desde computadoras, tabletas o teléfonos móviles facilitaría la consulta de información. No obstante, la aplicación de pruebas mediante estos dispositivos dependerá de las condiciones técnicas establecidas para cada instrumento.
+
+Ambas investigaciones muestran diferentes maneras de incorporar recursos tecnológicos en la orientación vocacional y profesional. Aunque sus experiencias ofrecen elementos útiles para el diseño de la plataforma, es necesario reconocer que cada institución presenta formas de trabajo y necesidades particulares. Por ello, las características del sistema propuesto deberán definirse a partir del diagnóstico del Gabinete Psicopedagógico.
+
+\subsection{Antecedentes nacionales}
+
+En Bolivia, Apaza Quispe (2016), de la Universidad Pública de El Alto, desarrolló una investigación titulada \textit{Factores que inciden en la elección de la carrera universitaria en estudiantes de Ciencias de la Educación de la UPEA}. Su trabajo aborda las dificultades que intervienen en la elección profesional y la necesidad de fortalecer la orientación vocacional y profesiográfica.
+
+La autora cuestionó algunas limitaciones de los programas de orientación, particularmente aquellas relacionadas con el reconocimiento de los intereses de los estudiantes y el conocimiento de las profesiones. También puso en discusión el empleo de pruebas provenientes de otros contextos socioculturales que no cuentan con procesos de baremación adecuados a las características de la población boliviana.
+
+Frente a esta situación, planteó un programa de orientación profesiográfica dirigido a preparar a los estudiantes para tomar sus propias decisiones sobre su formación y futuro profesional (Apaza Quispe, 2016).
+
+Este trabajo ayuda a comprender que la orientación vocacional no termina con la aplicación de pruebas y la obtención de puntuaciones. Los estudiantes necesitan conocer también las características de las carreras profesionales, las instituciones que las ofrecen y las oportunidades educativas que tienen a su alcance.
+
+Las observaciones de la autora sobre los instrumentos de evaluación merecen especial atención dentro del presente proyecto. Digitalizar una prueba no significa únicamente trasladar sus preguntas de un formato impreso a una pantalla. Durante este proceso deben respetarse las instrucciones de aplicación, los procedimientos de calificación y los criterios de interpretación establecidos para cada instrumento.
+
+Por esta razón, antes de incorporar las pruebas utilizadas en el Gabinete Psicopedagógico a la plataforma, será necesario revisar sus características técnicas y las autorizaciones correspondientes. La transformación de un instrumento a un formato digital no garantiza por sí sola la validez de sus resultados.
+
+En una experiencia nacional más reciente, Soto Chávez y Heredia Arancibia (2023), de la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo, sede Santa Cruz, presentaron el trabajo denominado \textit{Test vocacional para estudiantes bachilleres}, publicado en el Cuaderno de Resúmenes de Investigación de dicha institución.
+
+Los investigadores se propusieron crear una herramienta en línea que ayudara a los usuarios a reconocer sus intereses, habilidades y valores personales, proporcionándoles mayores elementos para decidir sobre su futuro profesional (Soto Chávez y Heredia Arancibia, 2023, p. 211).
+
+El desarrollo del proyecto comprendió una revisión bibliográfica, la consulta a especialistas, la elaboración de pruebas y su aplicación a un grupo piloto. Los autores informaron que lograron construir una plataforma funcional capaz de presentar informes individualizados y recomendaciones de formación profesional (Soto Chávez y Heredia Arancibia, 2023, p. 211).
+
+Esta experiencia se relaciona con tres aspectos de la plataforma integral planteada para el Gabinete Psicopedagógico: la aplicación de pruebas, la presentación de resultados y la elaboración de informes. Su desarrollo dentro del contexto boliviano ofrece una referencia cercana sobre las posibilidades de incorporar herramientas tecnológicas en actividades de orientación vocacional.
+
+La participación de profesionales especializados durante el diseño de la herramienta es otro aspecto que merece ser considerado. Para que una plataforma responda a las necesidades de un servicio psicopedagógico, es necesario conocer las actividades que realiza el personal, los instrumentos que utiliza y las dificultades que enfrenta durante el desarrollo de sus funciones.
+
+En el presente Proyecto de Grado, esta información será recuperada mediante el diagnóstico institucional, de manera que las características de la plataforma respondan a las necesidades del Gabinete y no únicamente a criterios tecnológicos.
+
+Aunque Soto Chávez y Heredia Arancibia mencionan la realización de pruebas con un grupo piloto, el resumen publicado no proporciona suficientes datos estadísticos para comprobar de manera independiente la validez y confiabilidad de los instrumentos elaborados. Por ello, su trabajo se recupera principalmente como una experiencia de desarrollo tecnológico vinculada con la orientación vocacional.
+
+Por otro lado, Quispe Mamani y Saucedo Mamani (2025) publicaron el artículo científico \textit{La orientación vocacional y profesiográfica en la articulación entre la educación regular y educación superior}, en la revista de educación Franz Tamayo. Los autores analizaron el papel que cumplen estos procesos durante la transición de los estudiantes hacia la educación superior.
+
+La investigación adoptó un enfoque mixto de diseño convergente. Combinó procedimientos cuantitativos de carácter descriptivo, transversal y no experimental con un abordaje cualitativo orientado a interpretar las experiencias de los participantes.
+
+El estudio trabajó con una muestra no probabilística conformada por 210 estudiantes: 120 de secundaria y 90 de educación superior. Para el componente cualitativo también se contó con la participación de 10 docentes y orientadores.
+
+Los investigadores encontraron que el 38 \% de los estudiantes recibió orientación vocacional durante el último año de secundaria, mientras que el 22 \% fue atendido por profesionales especializados. A partir de estos resultados, señalaron la necesidad de fortalecer los servicios de orientación desde los ámbitos institucional, profesional y tecnológico (Quispe Mamani y Saucedo Mamani, 2025).
+
+Los datos presentados permiten apreciar algunas de las dificultades que experimentan los estudiantes al momento de elegir una carrera. También ponen de manifiesto la importancia de contar con servicios que proporcionen información pertinente sobre las alternativas de formación profesional.
+
+Para el presente Proyecto de Grado, este estudio ofrece elementos que respaldan la pertinencia de investigar las condiciones en las que se desarrolla la orientación vocacional y profesional dentro del Gabinete Psicopedagógico. Sin embargo, debido al tipo de muestra utilizada, los porcentajes encontrados no pueden generalizarse a toda la población estudiantil boliviana ni considerarse como resultados propios del Gabinete.
+
+El principal aporte de esta investigación se encuentra en la importancia que atribuye a la información profesiográfica como complemento de la evaluación vocacional. En concordancia con ello, la plataforma propuesta contempla un espacio donde los orientados puedan consultar información acerca de carreras profesionales, instituciones de educación superior y oportunidades de formación, tomando como referencia las recomendaciones del profesional responsable.
+
+\subsection{Antecedentes locales e institucionales}
+
+En el contexto local, Sanabria Tames (2004), de la Carrera de Ingeniería de Sistemas de la Universidad Mayor de San Simón, presentó un perfil de Proyecto de Grado denominado \textit{Sistema inteligente para los tests de aptitudes diferenciales DAT forma T}.
+
+En su propuesta abordó las dificultades relacionadas con los procedimientos manuales de aplicación, calificación e interpretación de una batería de pruebas de aptitudes diferenciales. Ante esta problemática, planteó la creación de un sistema informático destinado a automatizar determinadas actividades de evaluación vocacional.
+
+El perfil contemplaba una base de datos para organizar la información de los usuarios y de los instrumentos, además de procedimientos informáticos que facilitaran la calificación de las pruebas (Sanabria Tames, 2004).
+
+A pesar de su antigüedad, este antecedente resulta pertinente por haber sido planteado dentro de la Universidad Mayor de San Simón y por abordar una problemática relacionada con el trabajo manual que implica la evaluación vocacional.
+
+Su contenido permite reconocer que el interés por incorporar herramientas informáticas en este campo ya estuvo presente en anteriores propuestas académicas de la universidad.
+
+La diferencia con el presente Proyecto de Grado radica en su alcance. Mientras que Sanabria Tames centró su trabajo en una batería específica de aptitudes diferenciales, la plataforma destinada al Gabinete Psicopedagógico busca integrar distintos instrumentos de evaluación, el procesamiento de resultados, la organización de expedientes e informes y la consulta de información profesiográfica.
+
+Es importante aclarar que el documento referenciado corresponde a un perfil de Proyecto de Grado. Por tanto, no se dispone de información suficiente para establecer si el sistema llegó a implementarse o conocer los resultados que pudo haber generado. Su inclusión como antecedente responde principalmente a su relación temática e institucional con la propuesta.
+
+Dentro de las experiencias institucionales de la Universidad Mayor de San Simón también se encuentra el recurso digital de orientación vocacional de la Dirección de Interacción Social Universitaria (DISU), destinado a la evaluación de intereses y aptitudes.
+
+En el documento denominado \textit{Manual test de orientación vocacional (intereses y aptitudes)} se describen los procedimientos que debe seguir el estudiante para ingresar al sistema, registrar sus datos, responder el cuestionario y guardar sus respuestas. También se explica la forma de consultar los resultados y obtener una copia digital en formato PDF (Universidad Mayor de San Simón [UMSS], 2022, pasos 1-15).
+
+Esta experiencia muestra que la Universidad Mayor de San Simón cuenta con antecedentes relacionados con el uso de herramientas digitales destinadas a la orientación vocacional. Su revisión ofrece un referente institucional cercano que puede ser tomado en cuenta durante el diseño de la plataforma.
+
+Conocer los recursos tecnológicos disponibles dentro de la universidad ayudará, además, a evitar la duplicación innecesaria de herramientas y a explorar posibles formas de articulación entre las unidades que desarrollan actividades de orientación vocacional.
+
+Sin embargo, el recurso de la DISU y el servicio que presta el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación corresponden a espacios institucionales que deben analizarse de acuerdo con sus propias características.
+
+Mediante el diagnóstico se buscará conocer la forma en que se desarrolla el servicio del Gabinete, los instrumentos de evaluación empleados, los procedimientos de calificación y elaboración de informes, así como las necesidades que podrían atenderse mediante una plataforma integral en línea.
+
+Otra experiencia desarrollada en Cochabamba corresponde a INFOCAL, institución que dispone de una plataforma informática denominada Orientación y Exploración Vocacional (OVO). Su finalidad es apoyar a los jóvenes en la elección de alternativas educativas y laborales.
+
+La herramienta organiza sus actividades en tres dimensiones: psicosocial, sociocultural y socioeducativa laboral. Estas abarcan el reconocimiento personal, la influencia del entorno social y la exploración de las oportunidades educativas y laborales. La dimensión psicosocial incorpora instrumentos psicométricos, mientras que la dimensión socioeducativa laboral presta atención a la oferta educativa y al contexto laboral (INFOCAL Cochabamba, s. f.).
+
+Esta experiencia permite apreciar la importancia de relacionar la evaluación vocacional con las posibilidades de formación que existen en el entorno. Los resultados de las pruebas adquieren mayor utilidad cuando los orientados disponen de información que les ayuda a conocer las opciones profesionales vinculadas con sus intereses y aptitudes.
+
+En el caso del Gabinete Psicopedagógico, el módulo de información profesiográfica podría facilitar este proceso mediante la consulta de las características de las carreras recomendadas y de las instituciones de educación superior que ofrecen dichas alternativas.
+
+Aunque la plataforma OVO representa una experiencia tecnológica relacionada con la temática del proyecto, la información institucional disponible no presenta resultados de una evaluación científica que permita determinar su eficacia. En consecuencia, se incorpora como referente institucional y tecnológico, sin atribuirle el carácter de una investigación empírica concluida.
+
+\subsection{Síntesis de los antecedentes de investigación}
+
+La revisión de los antecedentes internacionales, nacionales y locales muestra que el uso de las tecnologías digitales ha generado nuevas posibilidades para el desarrollo de la orientación vocacional y profesional. Las experiencias estudiadas destacan por la incorporación de herramientas informáticas para la aplicación de pruebas, el procesamiento de resultados, la elaboración de informes y la consulta de información sobre alternativas de formación profesional.
+
+En el ámbito internacional, los trabajos de Chacha Molina y Cabezas Miranda (2021) y Sanginés Vicuña (2023) ofrecen referentes para comprender cómo las plataformas digitales pueden facilitar determinados procedimientos de evaluación vocacional y el acceso a información académica.
+
+En el contexto nacional, las investigaciones de Apaza Quispe (2016), Soto Chávez y Heredia Arancibia (2023) y Quispe Mamani y Saucedo Mamani (2025) destacan la necesidad de fortalecer los servicios de orientación, prestar atención a las características técnicas de los instrumentos de evaluación y proporcionar información profesiográfica que ayude a los estudiantes a decidir sobre su futuro profesional.
+
+Por su parte, en el ámbito local, la propuesta de Sanabria Tames (2004), la herramienta de orientación vocacional de la Universidad Mayor de San Simón (2022) y la plataforma de INFOCAL Cochabamba (s. f.) reflejan el interés institucional por incorporar recursos tecnológicos en los procesos de orientación vocacional.
+
+En conjunto, estos antecedentes permiten reconocer que las herramientas digitales pueden contribuir a mejorar determinadas actividades de los servicios psicopedagógicos. No obstante, su diseño debe responder a la realidad de cada institución, las características de la población atendida, los instrumentos utilizados y las funciones que desempeñan los profesionales responsables.
+
+Dentro de las fuentes consultadas, no se encontró una investigación centrada específicamente en el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón que aborde de manera conjunta la aplicación de pruebas, el procesamiento de resultados, la elaboración de informes, el registro y almacenamiento de información de los orientados y el acceso a información profesiográfica.
+
+Por esta razón, surge la necesidad de conocer cómo se desarrolla actualmente el servicio de orientación vocacional y profesional en el Gabinete Psicopedagógico, cuáles son las dificultades que enfrenta el personal responsable y qué necesidades podrían atenderse mediante el uso de herramientas digitales.
+
+Los resultados del diagnóstico servirán como base para el diseño de una plataforma integral en línea que responda a las condiciones y requerimientos de esta unidad.
+
+Desde una perspectiva educativa y psicopedagógica, la plataforma se plantea como un recurso de apoyo al trabajo profesional y no como un sustituto de sus funciones. De esta manera, la aplicación digital de pruebas y el procesamiento de resultados deberán complementarse con la interpretación del profesional responsable, quien contará con información organizada para formular sus recomendaciones. A su vez, los orientados podrán consultar información profesiográfica relacionada con dichas recomendaciones, favoreciendo una elección profesional consciente e informada.
+
+\section{Marco legal}
+
+\subsection{Constitución Política del Estado}
+
+La Constitución Política del Estado, promulgada el 7 de febrero de 2009, representa la base normativa del ordenamiento jurídico boliviano. Entre sus disposiciones se reconocen derechos y principios relacionados con la educación, el acceso a la información, el desarrollo tecnológico y la protección de la privacidad de las personas. Estos aspectos guardan relación con el diseño de una plataforma integral en línea para apoyar el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón.
+
+En el ámbito educativo, el artículo 17 reconoce el derecho de las personas a recibir una educación integral, universal, gratuita, productiva e intercultural, sin discriminación y en todos los niveles educativos (Constitución Política del Estado [CPE], 2009, art. 17, p. 10).
+
+Esta disposición se relaciona con la orientación vocacional y profesional, puesto que dicho proceso contribuye a la formación integral de los estudiantes mediante el reconocimiento de sus intereses, aptitudes y posibilidades de desarrollo académico. Desde esta perspectiva, la plataforma propuesta busca facilitar las actividades del Gabinete Psicopedagógico, proporcionando recursos digitales que apoyen la evaluación vocacional y la toma de decisiones respecto al futuro profesional de los orientados.
+
+En cuanto a la protección de la información personal, el artículo 21, numeral 2, reconoce los derechos vinculados con la intimidad, la privacidad y la dignidad de las personas (CPE, 2009, art. 21, num. 2, p. 11).
+
+Este fundamento adquiere especial importancia en el presente proyecto, debido a que la plataforma contempla el registro de datos personales, respuestas a pruebas vocacionales, resultados de evaluaciones e informes psicopedagógicos. Por esta razón, su diseño deberá considerar medidas de seguridad que resguarden la confidencialidad de la información y restrinjan su acceso al personal autorizado.
+
+Por su parte, el numeral 6 del mismo artículo reconoce la libertad de acceder a la información, analizarla, interpretarla y comunicarla (CPE, 2009, art. 21, num. 6, p. 12).
+
+Su relación con la propuesta se encuentra en la incorporación de un módulo de información profesiográfica que permita a los orientados conocer las características de las carreras profesionales, las instituciones de educación superior y las oportunidades de formación disponibles. De esta manera, podrán ampliar sus conocimientos sobre las alternativas académicas vinculadas con las recomendaciones emitidas por el profesional responsable.
+
+Respecto al resguardo de la documentación, el artículo 25, en sus parágrafos I y II, protege la reserva de las comunicaciones y la inviolabilidad de los documentos privados, independientemente del medio en el que se encuentren registrados (CPE, 2009, art. 25, parágrafos I y II, p. 13).
+
+En el contexto del Gabinete Psicopedagógico, esta disposición orienta la necesidad de establecer condiciones adecuadas para el almacenamiento de expedientes e informes digitales. La incorporación de herramientas informáticas deberá estar acompañada de procedimientos que eviten la divulgación, modificación o consulta no autorizada de los documentos correspondientes a cada orientado.
+
+En lo referente al desarrollo tecnológico, el artículo 103, parágrafo II, promueve la incorporación de las tecnologías de información y comunicación mediante estrategias estatales. A su vez, el parágrafo III reconoce la participación de las universidades y otras instituciones en actividades de investigación, innovación y aplicación de conocimientos científicos y tecnológicos (CPE, 2009, art. 103, parágrafos II y III, p. 37).
+
+Esta disposición ofrece un fundamento constitucional para considerar el uso de recursos tecnológicos dentro de los servicios universitarios. En el presente Proyecto de Grado, la incorporación de una plataforma integral en línea representa una alternativa que busca facilitar la aplicación de pruebas vocacionales, el procesamiento de resultados, la elaboración de informes y la organización de la información de los orientados.
+
+La utilización de estos recursos no pretende reemplazar las funciones del profesional responsable, sino proporcionar herramientas que faciliten el desarrollo de sus actividades y contribuyan a una mejor organización del servicio.
+
+Finalmente, el artículo 130, parágrafo I, establece la Acción de Protección de Privacidad como una garantía constitucional frente a impedimentos indebidos o ilegales para conocer, cuestionar, rectificar o solicitar la eliminación de datos personales registrados en archivos públicos o privados, incluidos aquellos almacenados por medios electrónicos e informáticos (CPE, 2009, art. 130, parágrafo I, p. 46).
+
+Su incorporación al marco legal responde a la necesidad de considerar los derechos de las personas respecto a la información registrada en la plataforma. En consecuencia, deberán contemplarse procedimientos institucionales que permitan atender las solicitudes de consulta, rectificación o eliminación de datos personales cuando legalmente corresponda.
+
+En conjunto, estas disposiciones proporcionan una base constitucional para el diseño de la plataforma integral en línea, considerando tres aspectos fundamentales: el derecho a la educación, la incorporación de tecnologías digitales y la protección de la información personal. Bajo estos principios, la propuesta busca apoyar las actividades de orientación vocacional y profesional del Gabinete Psicopedagógico, respetando los derechos de los orientados y las responsabilidades del personal encargado del servicio.
+
+\subsection{Ley N.º 070 de la Educación Avelino Siñani - Elizardo Pérez}
+
+La Ley N.º 070 de la Educación Avelino Siñani - Elizardo Pérez, promulgada el 20 de diciembre de 2010, establece las bases, fines y objetivos que orientan el Sistema Educativo Plurinacional de Bolivia. Sus disposiciones promueven la formación integral de las personas, el desarrollo de sus capacidades y potencialidades, así como la incorporación de conocimientos científicos y tecnológicos en el ámbito educativo. Estos principios permiten fundamentar el presente proyecto desde una perspectiva educativa y psicopedagógica.
+
+El artículo 1, numeral 7, reconoce el carácter científico, técnico y tecnológico de la educación boliviana, articulando los conocimientos teóricos con la práctica educativa (Ley N.º 070, 2010, art. 1, num. 7).
+
+A partir de este fundamento, la incorporación de recursos digitales en el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón representa una alternativa para apoyar las actividades de orientación vocacional y profesional. La plataforma propuesta busca aprovechar las posibilidades que ofrece la tecnología para facilitar la aplicación de instrumentos de evaluación, el procesamiento de resultados y la organización de la información de los orientados.
+
+Por otra parte, el artículo 3, numeral 7, establece el carácter inclusivo de la educación, considerando las necesidades, expectativas e intereses de la población y promoviendo la igualdad de oportunidades sin discriminación (Ley N.º 070, 2010, art. 3, num. 7).
+
+Esta disposición permite reconocer la importancia de brindar servicios de orientación vocacional que respondan a las características y necesidades de cada persona. En relación con el proyecto, el diseño de la plataforma deberá considerar criterios de accesibilidad y facilidad de uso, procurando que las herramientas digitales no representen una barrera para quienes requieran acceder al servicio.
+
+En cuanto a los fines de la educación, el artículo 4, numeral 2, plantea una formación integral y equitativa que tome en cuenta las particularidades, necesidades y expectativas de las personas, favoreciendo el desarrollo de sus capacidades y potencialidades (Ley N.º 070, 2010, art. 4, num. 2).
+
+Este planteamiento guarda relación con la orientación vocacional y profesional, debido a que uno de sus propósitos es ayudar a las personas a reconocer sus intereses, aptitudes y posibilidades de formación. En este sentido, los instrumentos de evaluación incorporados en la plataforma permitirán obtener información que, una vez interpretada por el profesional responsable, sirva de apoyo para formular recomendaciones acordes con las características de cada orientado.
+
+Asimismo, el artículo 5, numeral 2, contempla el desarrollo de la formación científica y tecnológica, impulsando la investigación y su vinculación con los avances de la ciencia y la tecnología (Ley N.º 070, 2010, art. 5, num. 2).
+
+Desde esta perspectiva, el diseño de una plataforma integral en línea responde a la posibilidad de incorporar soluciones tecnológicas en el ámbito psicopedagógico. Su propósito no se limita a trasladar las pruebas vocacionales del formato impreso al digital, sino que también comprende la organización de los resultados, la gestión de expedientes y la elaboración de informes, conservando la participación del profesional en la interpretación de las evaluaciones.
+
+De manera más específica, el artículo 14, parágrafo II, referido a la Educación Secundaria Comunitaria Productiva, contempla la identificación de las vocaciones de los estudiantes como parte de su preparación para continuar estudios superiores o incorporarse a las actividades productivas (Ley N.º 070, 2010, art. 14, parágrafo II, p. 12).
+
+Este artículo presenta una relación directa con la temática del proyecto, puesto que reconoce la importancia de identificar las inclinaciones vocacionales durante la formación escolar. La elección de una carrera profesional requiere que los estudiantes conozcan tanto sus propias capacidades e intereses como las alternativas de formación existentes.
+
+En respuesta a esta necesidad, la plataforma integral en línea contempla un módulo de información profesiográfica que permita consultar las características de las carreras profesionales, las instituciones de educación superior y las oportunidades de formación relacionadas con las recomendaciones vocacionales emitidas por el profesional responsable. Con ello, se busca proporcionar información que contribuya a una elección profesional consciente y fundamentada.
+
+En relación con el ejercicio profesional, el artículo 67 reconoce que los profesionales en Ciencias de la Educación y Pedagogía contribuyen al fortalecimiento del Sistema Educativo Plurinacional mediante el desarrollo de metodologías y técnicas de orientación educativa, psicopedagogía, educación a distancia, investigación, planificación y gestión educativa, entre otras funciones (Ley N.º 070, 2010, art. 67, p. 28).
+
+Esta disposición adquiere especial relevancia para el presente Proyecto de Grado, debido a que respalda el ejercicio de las funciones profesionales vinculadas con la orientación educativa y la psicopedagogía. En este contexto, el diseño de una plataforma integral en línea constituye una propuesta que busca proporcionar herramientas tecnológicas para facilitar las actividades de orientación vocacional y profesional que se desarrollan en el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón.
+
+La incorporación de estos recursos digitales pretende apoyar la aplicación de pruebas vocacionales, el procesamiento de resultados, la elaboración de informes, el almacenamiento de información y el acceso a contenidos profesiográficos, sin sustituir el criterio ni las responsabilidades del profesional encargado del servicio.
+
+En conjunto, las disposiciones de la Ley N.º 070 proporcionan un fundamento normativo para el presente proyecto, al reconocer la importancia de la formación integral, la identificación de las vocaciones, la igualdad de oportunidades, el desarrollo tecnológico y las funciones de los profesionales en Ciencias de la Educación y Pedagogía. Bajo estos principios, el diseño de una plataforma integral en línea se plantea como una alternativa de apoyo al trabajo psicopedagógico, orientada a fortalecer los procedimientos y servicios de orientación vocacional y profesional del Gabinete Psicopedagógico.
+
+\subsection{Ley N.º 164 General de Telecomunicaciones, Tecnologías de Información y Comunicación}
+
+La Ley N.º 164, promulgada el 8 de agosto de 2011, establece el marco normativo que regula las telecomunicaciones y las tecnologías de información y comunicación (TIC) en el Estado Plurinacional de Bolivia. Entre sus disposiciones, promueve el aprovechamiento de los recursos tecnológicos como un medio para ampliar las oportunidades de acceso a la información, fortalecer los servicios de las instituciones públicas y contribuir al desarrollo educativo de la población.
+
+En relación con la protección de la información personal, el artículo 56 dispone que los operadores de redes públicas y los proveedores de servicios de telecomunicaciones y tecnologías de información y comunicación deben garantizar la inviolabilidad y el secreto de las comunicaciones, así como la protección de los datos personales y la intimidad de los usuarios, considerando las excepciones establecidas por la normativa (Ley N.º 164, 2011, art. 56, p. 34).
+
+Esta disposición constituye un referente para el diseño de la plataforma integral de orientación vocacional y profesional, debido a que se prevé el manejo de información personal, respuestas a pruebas vocacionales, resultados e informes de los orientados. Por consiguiente, resulta necesario contemplar mecanismos de seguridad que permitan resguardar la confidencialidad de los datos y limitar su acceso al personal autorizado del Gabinete Psicopedagógico.
+
+Por otra parte, el artículo 71 declara de prioridad nacional la promoción del uso de las tecnologías de información y comunicación para contribuir al vivir bien de las bolivianas y los bolivianos (Ley N.º 164, 2011, art. 71, p. 41).
+
+Desde esta perspectiva, la incorporación de herramientas digitales en el Gabinete Psicopedagógico guarda relación con las iniciativas nacionales orientadas al aprovechamiento de la tecnología. La propuesta busca apoyar los procedimientos de orientación vocacional y profesional mediante recursos que faciliten la aplicación de pruebas, el procesamiento de resultados y la organización de la información, sin sustituir las funciones del profesional responsable.
+
+Asimismo, el artículo 72, parágrafo I, señala que el Estado, en todos sus niveles, fomentará el acceso, uso y apropiación social de las TIC, además del desarrollo de contenidos y aplicaciones, la protección de los usuarios y la seguridad informática, como mecanismos para democratizar las oportunidades de los diferentes sectores de la sociedad (Ley N.º 164, 2011, art. 72, parágrafo I, p. 41).
+
+En concordancia con esta disposición, el desarrollo de una plataforma en línea representa una alternativa para incorporar recursos tecnológicos al servicio de orientación vocacional y profesional. Su diseño deberá considerar tanto la facilidad de uso como la accesibilidad y el resguardo de la información, procurando responder a las necesidades de los orientados y del personal del Gabinete Psicopedagógico.
+
+De igual manera, el parágrafo II del mencionado artículo establece que las entidades públicas deberán adoptar las medidas necesarias para aprovechar al máximo las tecnologías de información y comunicación en el cumplimiento de sus funciones (Ley N.º 164, 2011, art. 72, parágrafo II, p. 41).
+
+En el contexto de la Universidad Mayor de San Simón, esta disposición ofrece un fundamento para plantear alternativas de innovación tecnológica que contribuyan al fortalecimiento de los servicios universitarios, respetando su autonomía y normativa interna. En particular, la plataforma propuesta pretende facilitar la organización de los procedimientos vinculados con la evaluación vocacional, la elaboración de informes y el almacenamiento de información de los orientados.
+
+En cuanto al ámbito educativo, el artículo 72, parágrafo III, numeral 1, establece como prioridad el desarrollo de contenidos, aplicaciones y servicios tecnológicos en la educación, considerándolos un medio para la creación y difusión de los saberes de manera universal y equitativa (Ley N.º 164, 2011, art. 72, parágrafo III, numeral 1, p. 41).
+
+Este planteamiento se relaciona directamente con el carácter educativo de la orientación vocacional y profesional, puesto que la plataforma no solo estará destinada a facilitar los procedimientos de evaluación, sino también a proporcionar información profesiográfica sobre carreras profesionales, instituciones de educación superior y oportunidades de formación, tomando como referencia las recomendaciones emitidas por el profesional responsable. De esta manera, se busca contribuir a que los orientados dispongan de información pertinente para tomar decisiones respecto a su futuro académico y profesional.
+
+Finalmente, el artículo 76 contempla el establecimiento de mecanismos y condiciones para que las entidades públicas aprovechen las tecnologías de información y comunicación con el propósito de ofrecer servicios eficientes (Ley N.º 164, 2011, art. 76, p. 42).
+
+Esta disposición se vincula con la finalidad del proyecto, al plantear una alternativa tecnológica que permita mejorar la organización del servicio de orientación vocacional y profesional, facilitar el manejo de la información y apoyar las actividades que desarrolla el personal del Gabinete Psicopedagógico.
+
+La Ley N.º 164 proporciona un respaldo normativo a la incorporación de tecnologías de información y comunicación en los servicios educativos e institucionales. Su relación con el presente proyecto radica en el aprovechamiento de herramientas digitales para fortalecer el proceso de orientación vocacional y profesional, considerando la accesibilidad, la eficiencia del servicio y la protección de la información personal, bajo la responsabilidad del profesional encargado.
+
+\subsection{Decreto Supremo N.º 1793, Reglamento para el Desarrollo de Tecnologías de Información y Comunicación}
+
+El Decreto Supremo N.º 1793, promulgado el 13 de noviembre de 2013, aprueba el Reglamento para el Desarrollo de Tecnologías de Información y Comunicación, en el marco de la Ley N.º 164. Su incorporación al presente proyecto responde a la necesidad de considerar disposiciones relacionadas con el tratamiento y la protección de los datos personales, particularmente cuando estos son recopilados, procesados y almacenados mediante herramientas digitales.
+
+El artículo 56, inciso a), establece que el manejo de datos personales debe respetar los derechos y las garantías reconocidos por la Constitución Política del Estado. A su vez, el inciso b) dispone que el tratamiento de dicha información, tanto en instituciones públicas como privadas, requiere el conocimiento previo y la autorización expresa de su titular (Decreto Supremo N.º 1793, 2013, art. 56, incs. a y b, p. 123).
+
+Estas disposiciones adquieren importancia en el diseño de la plataforma integral de orientación vocacional y profesional, debido a que durante el proceso de evaluación se recopilará información relacionada con los datos personales, intereses, aptitudes y preferencias profesionales de los orientados. Por ello, será necesario incorporar un mecanismo de consentimiento informado que permita comunicar las condiciones bajo las cuales se utilizará y almacenará dicha información.
+
+Por otra parte, el inciso c) del mismo artículo señala que las personas deben conocer previamente el propósito para el cual se solicitan sus datos, quién será responsable de su tratamiento y las posibilidades de ejercer sus derechos sobre la información registrada. Asimismo, restringe su utilización a los fines comunicados durante la recopilación (Decreto Supremo N.º 1793, 2013, art. 56, inc. c, p. 123).
+
+En el contexto del Gabinete Psicopedagógico, esta disposición orienta el manejo de los expedientes digitales, de manera que la información obtenida durante las evaluaciones sea utilizada para los fines de orientación vocacional y profesional previamente establecidos. También resulta pertinente contemplar procedimientos institucionales que permitan atender solicitudes de consulta, corrección o actualización de los datos personales.
+
+En cuanto a la confidencialidad, el inciso d) establece condiciones para comunicar o transferir información personal a terceros, exigiendo la autorización de su titular o una disposición escrita de la autoridad judicial competente (Decreto Supremo N.º 1793, 2013, art. 56, inc. d, p. 123).
+
+Este aspecto guarda relación con el carácter reservado de los resultados de las pruebas vocacionales y los informes elaborados por el profesional responsable. En consecuencia, la plataforma deberá contar con mecanismos que regulen el acceso a los expedientes, diferenciando los permisos de los usuarios según las funciones y responsabilidades que desempeñen dentro del servicio.
+
+Finalmente, el inciso e) determina la responsabilidad de adoptar medidas técnicas y organizativas destinadas a prevenir la pérdida, modificación indebida o utilización no autorizada de la información personal, tomando en cuenta las características de los datos y los riesgos asociados a su tratamiento (Decreto Supremo N.º 1793, 2013, art. 56, inc. e, p. 123).
+
+En correspondencia con esta disposición, el diseño de la plataforma deberá prever mecanismos de autenticación de usuarios, permisos de acceso, copias de respaldo y almacenamiento seguro. Estas medidas permitirán establecer condiciones adecuadas para el resguardo de los expedientes, resultados e informes generados durante el proceso de orientación vocacional y profesional.
+
+El Decreto Supremo N.º 1793 constituye un referente normativo para establecer los criterios de privacidad, confidencialidad y seguridad que deberán contemplarse en la propuesta tecnológica. Su consideración permite comprender que la incorporación de recursos digitales en el Gabinete Psicopedagógico no solo implica mejorar la organización de sus procedimientos, sino también asumir responsabilidades respecto al manejo y la protección de la información de las personas que acuden al servicio.
+
+\subsection{Ley N.º 548, Código Niña, Niño y Adolescente}
+
+La Ley N.º 548, Código Niña, Niño y Adolescente, promulgada el 17 de julio de 2014, establece disposiciones destinadas a garantizar el ejercicio de los derechos de esta población y favorecer su desarrollo integral. Su consideración dentro del presente proyecto responde a la posibilidad de que estudiantes adolescentes acudan al Gabinete Psicopedagógico en busca de orientación para definir su futuro académico y profesional.
+
+El artículo 5 determina el ámbito de protección del Código en función de la edad, distinguiendo las etapas de la niñez y la adolescencia (Ley N.º 548, 2014, art. 5, p. 1).
+
+En este sentido, el diseño de la plataforma integral en línea deberá considerar las características de los orientados menores de edad y prever condiciones de atención acordes con sus necesidades, respetando sus derechos y las disposiciones institucionales correspondientes.
+
+En el ámbito educativo, el artículo 115 reconoce el derecho a una formación que favorezca el desarrollo de la personalidad, las capacidades y las aptitudes de niñas, niños y adolescentes, considerando también su preparación para el ejercicio de la ciudadanía y el trabajo (Ley N.º 548, 2014, art. 115, parágrafos I y II).
+
+Esta disposición guarda relación con la orientación vocacional y profesional, debido a que dicho proceso contribuye al reconocimiento de las habilidades, intereses y potencialidades de los estudiantes. Desde esta perspectiva, la incorporación de herramientas digitales busca facilitar las actividades de evaluación vocacional y proporcionar recursos que apoyen la elección de alternativas de formación profesional.
+
+Por otra parte, el artículo 119 reconoce el derecho de niñas, niños y adolescentes a acceder a información adecuada a su etapa de desarrollo, contemplando también la utilización de medios tecnológicos bajo condiciones que protejan sus derechos (Ley N.º 548, 2014, art. 119, parágrafos I y II).
+
+Este fundamento resulta particularmente relevante para el componente de información profesiográfica de la plataforma, mediante el cual se pretende facilitar la consulta de carreras profesionales, instituciones de educación superior y oportunidades de formación. Los contenidos deberán presentarse de manera clara, comprensible y actualizada, tomando como referencia las recomendaciones vocacionales emitidas por el profesional responsable.
+
+Asimismo, el artículo 122 reconoce el derecho de niñas, niños y adolescentes a manifestar sus opiniones sobre los asuntos que les interesan y a que estas sean consideradas de acuerdo con su edad y etapa de desarrollo (Ley N.º 548, 2014, art. 122, parágrafo I).
+
+En el proceso de orientación vocacional y profesional, este derecho adquiere importancia al reconocer al adolescente como participante activo en la construcción de su proyecto de vida. Por esta razón, los resultados obtenidos mediante las pruebas vocacionales deberán constituir recursos de apoyo para la toma de decisiones, evitando que sean utilizados como criterios impositivos que condicionen la elección de una carrera profesional.
+
+En cuanto al respeto de la persona, el artículo 142 protege la dignidad de niñas, niños y adolescentes en sus diferentes dimensiones, incluida la psicológica (Ley N.º 548, 2014, art. 142, parágrafo I).
+
+En correspondencia con esta disposición, la presentación e interpretación de los resultados vocacionales deberá realizarse de manera respetuosa, evitando expresiones que puedan generar prejuicios, desvalorización o limitaciones injustificadas respecto a las capacidades de los orientados. La intervención del profesional responsable será fundamental para contextualizar los resultados y formular recomendaciones pertinentes.
+
+Respecto al manejo de información personal, el artículo 143 reconoce el derecho a la privacidad de la vida familiar y establece responsabilidades para garantizar su protección (Ley N.º 548, 2014, art. 143, p. 31).
+
+Este aspecto deberá contemplarse en el diseño de la plataforma, particularmente cuando las evaluaciones requieran registrar información relacionada con las características personales, familiares y educativas de los adolescentes. Su utilización deberá responder a los propósitos del servicio de orientación vocacional y profesional.
+
+De manera complementaria, el artículo 144, parágrafo II, establece responsabilidades de reserva de identidad y restricción del acceso a documentación de menores de edad involucrados en procesos, dentro de las condiciones previstas por la normativa (Ley N.º 548, 2014, art. 144, parágrafo II, p. 31).
+
+A partir de este principio de confidencialidad, se considera pertinente incorporar mecanismos de acceso restringido a los expedientes digitales, resultados de las pruebas e informes vocacionales. Estas medidas estarán destinadas a evitar la divulgación indebida de información y favorecer su manejo responsable por parte del personal autorizado del Gabinete Psicopedagógico.
+
+\subsection{Ley N.º 1322 de Derecho de Autor}
+
+La Ley N.º 1322 de Derecho de Autor, promulgada el 13 de abril de 1992, establece la protección de las creaciones intelectuales de carácter literario, artístico y científico. Su relación con el presente proyecto se centra en las condiciones legales que deben considerarse para la digitalización de los instrumentos de evaluación vocacional y profesional.
+
+El artículo 14, incisos a) y b), reconoce el derecho del autor a preservar la autoría y la integridad de su obra, así como a oponerse a modificaciones que alteren su contenido original (Ley N.º 1322, 1992, art. 14, incs. a y b, p. 4).
+
+Por su parte, el artículo 15, incisos a) y b), establece que el autor o sus derechohabientes poseen la facultad exclusiva de autorizar o prohibir la reproducción parcial o total de una obra, así como su adaptación o transformación (Ley N.º 1322, 1992, art. 15, incs. a y b, p. 4).
+
+Estas disposiciones adquieren relevancia para el diseño de la plataforma integral en línea, puesto que la incorporación de pruebas vocacionales, manuales, claves de corrección y baremos deberá realizarse respetando los derechos de autor y las condiciones de uso de cada instrumento. Por ello, antes de su digitalización será necesario verificar las licencias y gestionar las autorizaciones correspondientes cuando sean requeridas.
+
+De esta manera, la propuesta contempla el aprovechamiento de los recursos tecnológicos dentro del marco legal, procurando preservar las características originales de los instrumentos de evaluación y su adecuada aplicación bajo la supervisión del profesional responsable del Gabinete Psicopedagógico.
+
+\subsection{Estatuto Orgánico de la Universidad Mayor de San Simón}
+
+El Estatuto Orgánico de la Universidad Mayor de San Simón constituye el instrumento normativo que orienta su organización, funcionamiento y cumplimiento de sus fines institucionales. En su artículo 1, reconoce a la universidad como una entidad pública autónoma, cuyas funciones comprenden la enseñanza y el aprendizaje, la investigación científica y tecnológica, así como la interacción social universitaria (Universidad Mayor de San Simón [UMSS], 1990, art. 1, p. 1).
+
+Estas funciones se relacionan con el presente proyecto, puesto que el diseño de una plataforma integral en línea para la orientación vocacional y profesional articula el aprovechamiento de los recursos tecnológicos con la prestación de servicios educativos a la población.
+
+En cuanto a los fines institucionales, el artículo 16, incisos c) y d), contempla el desarrollo de la investigación científica, la formación profesional, el cumplimiento de una misión social y la generación de conocimientos científicos y tecnológicos orientados a la transformación de la realidad (UMSS, 1990, art. 16, incs. c y d, p. 3).
+
+Desde esta perspectiva, la propuesta surge como una alternativa de aplicación tecnológica en el ámbito psicopedagógico, dirigida a fortalecer los procedimientos de evaluación vocacional, procesamiento de resultados, elaboración de informes y organización de la información de los orientados.
+
+Por otra parte, el artículo 17, inciso d), establece la interacción social universitaria como un medio para cumplir la misión social de la institución. Asimismo, el inciso g) promueve políticas que faciliten el acceso y la permanencia de los sectores populares en la universidad (UMSS, 1990, art. 17, inc. d, p. 3; inc. g, p. 4).
+
+Ambas disposiciones guardan relación con el servicio de orientación vocacional y profesional del Gabinete Psicopedagógico, debido a su contribución en la identificación de intereses y aptitudes, así como en el conocimiento de alternativas de formación profesional. La incorporación de información profesiográfica en la plataforma pretende facilitar el acceso a contenidos que apoyen las decisiones académicas de los orientados, considerando las recomendaciones del profesional responsable.
+
+El Estatuto Orgánico proporciona un fundamento institucional para el desarrollo del proyecto, al vincular la investigación, el aprovechamiento de la tecnología y la interacción social universitaria con la atención de necesidades educativas de la población.
+
+\subsection{Proyecto institucional del Gabinete Psicopedagógico (GAP)}
+
+El Proyecto Gabinete Psicopedagógico (GAP), elaborado en diciembre de 2024, constituye un referente institucional que establece los lineamientos para formalizar y regularizar el funcionamiento de este espacio académico y de servicio, procurando su integración en la estructura de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón (Aguilar Apaza y Valencia Teran, 2024, p. 1).
+
+Entre sus objetivos específicos se contempla el fortalecimiento de habilidades y conocimientos mediante prácticas preprofesionales en las áreas de psicopedagogía, orientación educativa y educación inclusiva, además del fomento de procesos de investigación vinculados con estos campos de intervención (Aguilar Apaza y Valencia Teran, 2024, p. 11).
+
+Estos propósitos guardan relación con el presente Proyecto de Grado, puesto que el diseño de una plataforma integral en línea representa una alternativa de innovación tecnológica orientada a fortalecer las actividades de orientación vocacional y profesional que se desarrollan en el Gabinete Psicopedagógico.
+
+Asimismo, en el apartado de sostenibilidad, el documento contempla la integración de tecnologías digitales como una alternativa para ampliar el alcance de los servicios del Gabinete y contribuir a su sostenibilidad a largo plazo (Aguilar Apaza y Valencia Teran, 2024, p. 14).
+
+Este planteamiento proporciona un respaldo institucional directo a la propuesta, al considerar la incorporación de recursos tecnológicos para apoyar los procedimientos de evaluación vocacional, procesamiento de resultados, gestión de expedientes e informes y acceso a información profesiográfica, preservando las responsabilidades del profesional encargado del servicio.
+
+\subsection{Síntesis del marco legal}
+
+El marco legal desarrollado proporciona los fundamentos normativos e institucionales que sustentan el diseño de una plataforma integral en línea para apoyar el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón.
+
+Desde el ámbito educativo, la Constitución Política del Estado y la Ley N.º 070 reconocen el derecho a la educación, el desarrollo integral de las personas y la importancia de la orientación educativa en la formación de los estudiantes. Por su parte, la Ley N.º 164 y el Decreto Supremo N.º 1793 ofrecen fundamentos para el aprovechamiento de las tecnologías de información y comunicación, considerando la seguridad, la privacidad y el tratamiento responsable de los datos personales.
+
+Asimismo, la Ley N.º 548 permite establecer criterios de protección y respeto de los derechos de los orientados menores de edad, mientras que la Ley N.º 1322 plantea la necesidad de respetar los derechos de autor y las condiciones legales de reproducción y digitalización de los instrumentos de evaluación vocacional.
+
+En el ámbito institucional, el Estatuto Orgánico de la Universidad Mayor de San Simón y el Proyecto Gabinete Psicopedagógico (GAP) vinculan la formación profesional, la investigación, la interacción social y el aprovechamiento de recursos tecnológicos con la atención de las necesidades educativas de la comunidad.
+
+En conjunto, estas disposiciones orientan el desarrollo de una propuesta tecnológica que contemple criterios educativos, legales, éticos e institucionales. Su finalidad consiste en fortalecer los procedimientos de orientación vocacional y profesional, resguardando la información de los orientados, respetando las condiciones de uso de los instrumentos de evaluación y preservando las responsabilidades del profesional encargado del servicio.
+
+\section{Marco social}
+
+\subsection{Contexto social y educativo de Bolivia}
+
+La realidad social y educativa de Bolivia se caracteriza por una diversidad de condiciones económicas, culturales y territoriales que influyen en las oportunidades de formación de la población. Dentro de este contexto, la transición de la educación secundaria hacia la educación superior representa una etapa importante en la vida de los estudiantes, debido a las decisiones que deben asumir respecto a su futuro académico y profesional.
+
+De acuerdo con los resultados oficiales del Censo de Población y Vivienda 2024, Bolivia cuenta con 11.365.333 habitantes, de los cuales el 69 \% reside en áreas urbanas y el 31 \% en áreas rurales. Esta distribución territorial constituye un aspecto que debe considerarse al momento de plantear alternativas de atención educativa que respondan a las distintas características de la población (Instituto Nacional de Estadística [INE], 2025).
+
+En el ámbito educativo, el país ha experimentado avances significativos en la asistencia escolar. Los datos censales muestran que la tasa de asistencia correspondiente al nivel secundario pasó del 80 \% en 2001 al 93,3 \% en 2024 (INE, 2025). Este incremento refleja una mayor participación de la población en el sistema educativo y plantea el desafío de generar condiciones que favorezcan la continuidad de su formación académica.
+
+Al respecto, el Ministerio de Educación (2025, p. 92) informa que durante la gestión 2024 un total de 183.496 estudiantes del Subsistema de Educación Regular y del ámbito de Educación Alternativa recibieron gratuitamente sus diplomas de bachiller. Esta cifra permite dimensionar la cantidad de personas que culminaron una etapa de su formación y se encuentran ante la posibilidad de continuar sus estudios superiores o incorporarse al ámbito laboral.
+
+La elección de una carrera profesional constituye una decisión que requiere considerar tanto las características personales del estudiante como las oportunidades educativas disponibles en su entorno. En este sentido, la orientación vocacional y profesional adquiere relevancia como un proceso que favorece el reconocimiento de intereses, aptitudes y capacidades, además de proporcionar información que contribuya a una elección fundamentada.
+
+Por otra parte, a pesar de los avances educativos registrados en el país, todavía se observan diferencias entre las áreas urbanas y rurales. Según el INE (2025), la población de 19 años o más alcanza un promedio nacional de 10,6 años de estudio, mientras que en el área urbana este indicador llega a 11,7 años y en el área rural a 7,9 años. Estas diferencias ponen de manifiesto la importancia de considerar las condiciones sociales y territoriales al momento de diseñar propuestas educativas.
+
+Frente a esta realidad, el desarrollo de alternativas que incorporen herramientas tecnológicas en los servicios de orientación vocacional y profesional representa una posibilidad de ampliar el acceso a recursos educativos e informativos. Sin embargo, su alcance dependerá de las condiciones de conectividad, disponibilidad de dispositivos y competencias digitales de los usuarios.
+
+En este contexto se enmarca la propuesta de una plataforma integral en línea para el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón, concebida como una herramienta de apoyo al proceso de evaluación vocacional y al acceso a información profesiográfica, manteniendo la intervención del profesional responsable en la interpretación de resultados y la formulación de recomendaciones.
+
+\pendiente{Colocar los datos en gráficos}
+
+\subsection{Contexto social y educativo de Cochabamba}
+
+Este apartado se centra en las características de la población estudiantil de Cochabamba, las oportunidades de formación superior y la importancia de los servicios de orientación vocacional y profesional en el contexto local.
+
+El departamento de Cochabamba presenta una diversidad social, cultural y territorial que se refleja en las características y oportunidades educativas de su población. La formación académica constituye un elemento importante para el desarrollo personal y profesional de los jóvenes, quienes, al concluir sus estudios secundarios, deben considerar distintas alternativas de continuidad educativa e inserción laboral.
+
+Según la Cámara de Industria, Comercio y Servicios de Cochabamba (ICAM, 2025), a partir de los resultados del Censo de Población y Vivienda 2024, el departamento presenta una tasa de asistencia escolar del 95 \% y un promedio de 10,4 años de estudio. Asimismo, el 70,5 \% de su población reside en áreas urbanas. Estos indicadores permiten comprender las características educativas y territoriales del contexto en el que se plantea el proyecto.
+
+Dentro del ámbito de la educación superior, la Universidad Mayor de San Simón constituye una alternativa de formación profesional para la población estudiantil. De acuerdo con el Portal Estadístico San Simón, durante el primer semestre de la gestión 2025 se registraron 51.918 estudiantes inscritos en las unidades académicas de régimen semestral, de los cuales 10.033 correspondían a la Facultad de Humanidades y Ciencias de la Educación (Universidad Mayor de San Simón [UMSS], s. f.).
+
+La diversidad de alternativas de formación profesional plantea la importancia de que los estudiantes cuenten con información pertinente sobre las carreras, sus características y posibilidades de desempeño laboral. La elección profesional no solo responde a los intereses y aptitudes personales, sino también a las condiciones familiares, económicas y educativas que forman parte de su entorno social.
+
+En este escenario, el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación cumple un papel relevante mediante sus servicios de orientación vocacional y profesional. La propuesta de incorporar una plataforma integral en línea se plantea como una alternativa de apoyo a las actividades de evaluación vocacional, organización de la información y consulta de contenidos profesiográficos, procurando contribuir a una toma de decisiones informada por parte de los orientados.
+
+La incorporación de estos recursos deberá responder a las características de la población beneficiaria y a las necesidades institucionales que se identifiquen mediante el diagnóstico situacional, considerando las posibilidades de acceso y utilización de las tecnologías digitales.
+
+\pendiente{Incluir tabla de respaldo}
+
+\subsection{Orientación vocacional y elección profesional en la población estudiantil}
+
+La elección de una carrera profesional representa una de las decisiones más importantes durante la etapa de transición hacia la educación superior. Este proceso no depende únicamente de los intereses y aptitudes individuales, sino también de las circunstancias familiares, las posibilidades económicas y las oportunidades de formación disponibles en el entorno social de cada estudiante.
+
+En el contexto boliviano, el acceso a servicios de orientación vocacional presenta limitaciones que merecen atención. Quispe Mamani y Saucedo Mamani (2025, pp. 48, 51), mediante una investigación desarrollada con 210 estudiantes de educación secundaria y superior de El Alto, identificaron que el 38 \% recibió orientación vocacional durante el último año de secundaria y el 22 \% contó con la intervención de profesionales especializados.
+
+Estos resultados permiten reconocer que, dentro de la población estudiada, no todos los estudiantes tuvieron las mismas oportunidades de recibir orientación especializada antes de tomar decisiones sobre su futuro académico.
+
+Otra dificultad se relaciona con el acceso a información sobre las alternativas de formación profesional. Los mismos autores señalan que el 28 \% de los participantes recibió información detallada acerca de las carreras y los perfiles profesionales, mientras que el 85 \% consideró importante conocer estos aspectos antes de realizar una elección (Quispe Mamani y Saucedo Mamani, 2025, p. 54).
+
+Esta situación pone de manifiesto la importancia de complementar la evaluación vocacional con información profesiográfica que permita a los estudiantes conocer las características de las carreras, los campos de desempeño profesional y las oportunidades de formación existentes.
+
+En este contexto, los servicios de orientación vocacional y profesional adquieren relevancia social al brindar espacios en los que los estudiantes puedan reconocer sus capacidades, explorar sus intereses y valorar distintas alternativas académicas. La incorporación de recursos tecnológicos representa una posibilidad de apoyar este proceso, siempre que su utilización responda a las necesidades de los orientados y preserve el criterio del profesional responsable.
+
+\pendiente{Tabla de respaldo}
+
+\subsection{Acceso a las tecnologías de información y comunicación en el ámbito educativo}
+
+La incorporación de las tecnologías de información y comunicación en el ámbito educativo ha generado nuevas posibilidades de acceso al conocimiento, consulta de información y utilización de recursos digitales. Su aprovechamiento permite plantear alternativas de apoyo a los servicios educativos, considerando las condiciones sociales y tecnológicas de la población.
+
+En Bolivia, el acceso a internet ha experimentado un crecimiento considerable durante los últimos años. Según el Instituto Nacional de Estadística (INE, 2025, p. 6), el porcentaje de hogares que disponían de este servicio pasó del 9,6 \% en 2012 al 76,3 \% en 2024. Este incremento permite reconocer un contexto más favorable para la incorporación de herramientas digitales en diferentes ámbitos, entre ellos la educación.
+
+Sin embargo, el acceso a internet todavía presenta diferencias territoriales. En el área rural, el porcentaje de hogares que contaban con este servicio aumentó del 0,7 \% en 2012 al 53,9 \% en 2024 (INE, 2025, p. 6). Si bien estos datos muestran un avance significativo en materia de conectividad, también evidencian que una parte de la población aún enfrenta limitaciones de acceso.
+
+En el ámbito de la orientación vocacional y profesional, los recursos tecnológicos ofrecen posibilidades para facilitar la aplicación de instrumentos de evaluación, el procesamiento de resultados, la organización de expedientes y la consulta de información sobre distintas alternativas de formación. No obstante, su aprovechamiento requiere considerar la disponibilidad de dispositivos, la calidad de la conexión a internet y las habilidades digitales de los usuarios.
+
+Frente a estas condiciones, el diseño de una plataforma integral en línea para el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación deberá contemplar criterios de accesibilidad, facilidad de uso y compatibilidad con diferentes dispositivos tecnológicos. Estos aspectos permitirán orientar la propuesta hacia las características y posibilidades de la población beneficiaria.
+
+De esta manera, el crecimiento del acceso a internet en Bolivia constituye una condición favorable para plantear alternativas tecnológicas de apoyo a la orientación vocacional y profesional. Sin embargo, su implementación deberá responder a las necesidades institucionales identificadas mediante el diagnóstico, sin sustituir la intervención del profesional responsable en la interpretación de resultados y la formulación de recomendaciones.
+
+\pendiente{Tablas de respaldo}
+
+\section{Contexto de la Unidad de Planificación}
+
+La unidad de planificación del presente Proyecto de Grado corresponde al Gabinete Psicopedagógico (GAP) de la Carrera de Ciencias de la Educación, perteneciente a la Facultad de Humanidades y Ciencias de la Educación de la Universidad Mayor de San Simón (UMSS), ubicada en Cochabamba, Bolivia.
+
+El Gabinete Psicopedagógico constituye un espacio de formación académica, práctica preprofesional e interacción social, orientado a atender las necesidades educativas de la comunidad. Su funcionamiento permite vincular los conocimientos adquiridos durante la formación universitaria con experiencias de diagnóstico, prevención, intervención psicopedagógica y orientación educativa en contextos reales (Aguilar Apaza y Valencia Teran, 2024, pp. 1–2).
+
+Dentro de este contexto institucional, el presente proyecto delimita su campo de intervención al servicio de orientación vocacional y profesional, mediante el diseño de una plataforma integral en línea que apoye la aplicación de pruebas vocacionales, el procesamiento de resultados, la gestión de expedientes e informes y el acceso a información profesiográfica, bajo la responsabilidad del profesional encargado del servicio.
+
+\subsection{Contexto institucional}
+
+La Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón fue fundada en 1976, en un periodo de expansión educativa en Bolivia. Su creación respondió a la necesidad de formar profesionales capaces de afrontar los desafíos educativos de un país que atravesaba importantes transformaciones sociales y políticas. Desde entonces, ha contribuido a la formación de docentes, directores, supervisores y especialistas en educación, tanto en Cochabamba como en otras regiones del país (Aguilar Apaza y Valencia Teran, 2024, p. 2).
+
+En cuanto a su trayectoria académica, entre 1981, año en que se graduaron los primeros profesionales, y 2021, la Carrera registró un total de 2.155 licenciados en Ciencias de la Educación, mediante diferentes modalidades de titulación. Gran parte de estos profesionales desarrolla sus actividades laborales en los distintos ámbitos del sistema educativo boliviano (Machaca, 2022, como se citó en Aguilar Apaza y Valencia Teran, 2024, pp. 2–3).
+
+Respecto a su organización curricular, el documento institucional señala que el plan de estudios fue actualizado parcialmente durante la gestión 2020, contemplando tres menciones profesionales (Aguilar Apaza y Valencia Teran, 2024, p. 3):
+
+\begin{itemize}
+  \item Gestión Educativa y Currículo.
+  \item Territorio y Desarrollo Educativo Social.
+  \item Psicopedagogía, Orientación Educativa y Educación Inclusiva.
+\end{itemize}
+
+Esta última mención guarda especial relación con el presente Proyecto de Grado, debido a que comprende áreas de formación vinculadas con la evaluación psicopedagógica, la orientación educativa y la atención a las necesidades de aprendizaje.
+
+Durante la gestión 2023, la Carrera obtuvo la acreditación académica por parte del Comité Ejecutivo de la Universidad Boliviana (CEUB), acontecimiento que representa un aspecto relevante dentro de su trayectoria institucional (Aguilar Apaza y Valencia Teran, 2024, p. 3).
+
+Como parte de sus actividades de formación e interacción social, la Carrera cuenta con espacios destinados a la aplicación práctica de los conocimientos profesionales. Entre ellos se encuentra el Gabinete Psicopedagógico, que articula la formación preprofesional con la investigación aplicada y la prestación de servicios educativos a la comunidad.
+
+En este marco institucional se plantea el diseño de una plataforma integral en línea para apoyar el servicio de orientación vocacional y profesional, como una propuesta que vincula los conocimientos propios de las Ciencias de la Educación con el aprovechamiento de recursos tecnológicos.
+
+\subsection{Antecedentes del Gabinete Psicopedagógico}
+
+El Gabinete Psicopedagógico (GAP) de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón fue fundado en mayo de 2023, como respuesta a las necesidades de formación práctica de los estudiantes en las áreas de diagnóstico e intervención psicopedagógica. Su creación también respondió a la necesidad de contar con un espacio de atención a las demandas educativas, emocionales y sociales de los estudiantes y de la comunidad en general (Aguilar Apaza y Valencia Teran, 2024, p. 1).
+
+Uno de los principales motivos que impulsaron su creación fue la limitada disponibilidad de espacios donde los estudiantes pudieran aplicar los conocimientos adquiridos durante su formación universitaria. Si bien contaban con una preparación teórica, las oportunidades para desarrollar experiencias prácticas en la detección y atención de dificultades de aprendizaje eran insuficientes. A ello se sumaba la necesidad de fortalecer la investigación aplicada en el ámbito psicopedagógico (Aguilar Apaza y Valencia Teran, 2024, p. 2).
+
+El proceso de creación del Gabinete comprendió la identificación de necesidades formativas, la elaboración de un proyecto académico, la coordinación con las instancias correspondientes de la Carrera y la incorporación de recursos humanos y materiales especializados (Aguilar Apaza y Valencia Teran, 2024, p. 1).
+
+Durante la gestión 2023, el Gabinete realizó 31 evaluaciones psicopedagógicas a niños y adolescentes, empleando diferentes instrumentos de diagnóstico para identificar sus fortalezas y dificultades en el aprendizaje. Posteriormente, en la gestión 2024, se registraron 49 evaluaciones psicopedagógicas destinadas a la detección de dificultades de aprendizaje (Aguilar Apaza y Valencia Teran, 2024, pp. 3–4).
+
+En diciembre de 2024 se elaboró el Proyecto Gabinete Psicopedagógico (GAP), con el propósito de formalizar y regularizar su funcionamiento, establecer lineamientos de trabajo y favorecer su integración en la estructura académica de la Carrera de Ciencias de la Educación (Aguilar Apaza y Valencia Teran, 2024, p. 1).
+
+De esta manera, el Gabinete Psicopedagógico se constituye en un espacio que articula la formación académica con la práctica preprofesional, la investigación y la atención de necesidades educativas. Su creación representa una oportunidad para que los estudiantes desarrollen competencias profesionales mediante experiencias concretas de intervención en el ámbito educativo.
+
+\subsection{Misión, visión y objetivos del Gabinete Psicopedagógico}
+
+La misión, visión y objetivos del Gabinete Psicopedagógico expresan su razón de ser, sus aspiraciones institucionales y los propósitos que orientan su trabajo. Estas declaraciones se encuentran establecidas en el Proyecto Gabinete Psicopedagógico (GAP), elaborado en diciembre de 2024.
+
+\subsubsection*{Misión}
+
+Aguilar Apaza y Valencia Teran (2024) establecen como misión:
+
+\begin{quote}
+El Gabinete Psicopedagógico de la carrera Ciencias de la Educación, brinda servicios psicopedagógicos integrales que favorezcan la detección, prevención e intervención de dificultades de aprendizaje, de toda la comunidad en general y la formación de futuros profesionales mediante prácticas pre-profesionales de excelencia. (p. 11)
+\end{quote}
+
+\subsubsection*{Visión}
+
+De acuerdo con Aguilar Apaza y Valencia Teran (2024):
+
+\begin{quote}
+El Gabinete Psicopedagógico de la carrera Ciencias de la Educación, es un referente departamental en la estimulación temprana, la atención de dificultades de aprendizaje y la orientación educativa. Aspira a ofrecer un enfoque personalizado que impulse el desarrollo pleno de cada individuo adaptada a las necesidades de cada persona, contribuyendo de manera significativa al bienestar y al progreso de la sociedad. A través de la innovación continua y el trabajo colaborativo, buscamos maximizar el potencial de cada estudiante y apoyar su crecimiento académico, emocional y social. (pp. 10–11)
+\end{quote}
+
+\subsubsection*{Objetivo general}
+
+Aguilar Apaza y Valencia Teran (2024) plantean el siguiente objetivo general:
+
+\begin{quote}
+Contribuir a la formación integral de la comunidad estudiantil en el área de la psicopedagogía mediante la implementación de prácticas preprofesionales y el desarrollo de investigaciones educativas, promoviendo el avance y la actualización del conocimiento en el campo de la psicopedagogía y la educación inclusiva, con una mirada en la mejora continua de la calidad educativa y el impacto positivo. (p. 11)
+\end{quote}
+
+\subsubsection*{Objetivos específicos}
+
+Según Aguilar Apaza y Valencia Teran (2024, p. 11), los objetivos específicos del Gabinete Psicopedagógico son:
+
+\begin{itemize}
+  \item “Fomentar el desarrollo de habilidades y conocimientos en estudiantes mediante prácticas pre-profesionales en las áreas de Psicopedagogía, Orientación Educativa y Educación Inclusiva”.
+  \item “Detectar dificultades de aprendizaje y realizar valoraciones psicopedagógicas para identificar y prevenir problemas de aprendizaje en la población”.
+  \item “Desarrollar y ejecutar programas de intervención psicopedagógica ajustados a las necesidades individuales y grupales de los usuarios”.
+  \item “Fomentar y apoyar procesos de investigación en el ámbito psicopedagógico, de orientación educativa y educación inclusiva”.
+\end{itemize}
+
+Con base en estas declaraciones, se reconoce que el trabajo del Gabinete comprende tanto la atención de las necesidades educativas de la población como la formación práctica de los futuros profesionales en Ciencias de la Educación. La orientación educativa, la investigación y la innovación constituyen aspectos relevantes dentro de sus propósitos institucionales.
+
+\subsection{Estructura organizativa del Gabinete Psicopedagógico}
+
+El Gabinete Psicopedagógico forma parte de la estructura organizativa de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón. Institucionalmente, se encuentra dentro del Programa de Psicopedagogía y Desarrollo Humano, dependiente del Departamento Técnico Pedagógico de la Carrera (Aguilar Apaza y Valencia Teran, 2024, p. 6).
+
+Su organización contempla la distribución de responsabilidades entre el coordinador, los auxiliares y el personal asignado mediante financiamiento del Impuesto Directo a los Hidrocarburos (IDH). Cada uno cumple funciones que contribuyen al desarrollo de las actividades académicas, administrativas y de atención psicopedagógica.
+
+\subsubsection*{Coordinador del Gabinete Psicopedagógico}
+
+Es responsable de dirigir y gestionar las actividades y proyectos del Gabinete. Entre sus principales funciones se encuentran la planificación de los servicios, la supervisión del equipo de trabajo, la elaboración de estrategias de intervención psicopedagógica y la coordinación con otras instancias institucionales. Asimismo, tiene a su cargo la evaluación de las intervenciones y la elaboración de informes periódicos (Aguilar Apaza y Valencia Teran, 2024, p. 7).
+
+\subsubsection*{Auxiliares del Gabinete Psicopedagógico}
+
+Cumplen funciones de apoyo en la ejecución de las actividades planificadas. Participan en los procesos de diagnóstico, seguimiento y orientación psicopedagógica, así como en la organización de talleres y actividades formativas. También colaboran en la recopilación de datos y la elaboración de informes relacionados con la atención de los usuarios (Aguilar Apaza y Valencia Teran, 2024, p. 7).
+
+\subsubsection*{Personal IDH}
+
+El personal asignado mediante financiamiento del Impuesto Directo a los Hidrocarburos contribuye al funcionamiento del Gabinete mediante tareas administrativas, organizativas, técnicas y logísticas. Sus responsabilidades comprenden también el mantenimiento y cuidado de los materiales utilizados en las diferentes actividades institucionales (Aguilar Apaza y Valencia Teran, 2024, p. 7).
+
+La distribución de estas funciones permite comprender la organización interna del Gabinete y las responsabilidades que intervienen en la prestación de sus servicios.
+
+\pendiente{Organigrama institucional falta}
+
+\subsection{Servicios del Gabinete Psicopedagógico}
+
+El Gabinete Psicopedagógico brinda servicios orientados a la detección, prevención e intervención de dificultades de aprendizaje, considerando las características y necesidades educativas de cada usuario. Estas actividades se complementan con la formación preprofesional de los estudiantes de la Carrera de Ciencias de la Educación (Aguilar Apaza y Valencia Teran, 2024, p. 9).
+
+A partir de la metodología de trabajo y los objetivos establecidos en el documento institucional, se identifican los siguientes servicios:
+
+\subsubsection*{Evaluación y diagnóstico psicopedagógico}
+
+Comprende la identificación de dificultades de aprendizaje mediante entrevistas, observación directa y aplicación de instrumentos de evaluación estandarizados. Este proceso permite conocer las características del estudiante, identificar sus necesidades educativas y obtener información que oriente la intervención psicopedagógica (Aguilar Apaza y Valencia Teran, 2024, p. 12).
+
+\subsubsection*{Intervención psicopedagógica}
+
+Consiste en la elaboración y aplicación de planes de intervención ajustados a las necesidades identificadas durante la evaluación inicial. Las actividades pueden incluir estrategias para el desarrollo de habilidades académicas, técnicas de estudio y recursos didácticos que favorezcan el aprendizaje. El proceso contempla evaluaciones periódicas para valorar los avances y realizar los ajustes necesarios (Aguilar Apaza y Valencia Teran, 2024, p. 12).
+
+\subsubsection*{Orientación educativa}
+
+Está dirigida a brindar apoyo a los estudiantes en su desarrollo académico y personal. El documento institucional reconoce la orientación educativa como una de las áreas de trabajo del Gabinete, vinculada con la formación preprofesional y la atención de las necesidades de la comunidad educativa (Aguilar Apaza y Valencia Teran, 2024, pp. 11–14).
+
+\subsubsection*{Asesoramiento psicopedagógico}
+
+Contempla el trabajo colaborativo con docentes, padres de familia y otros profesionales, mediante estrategias y recomendaciones que contribuyan a la atención de las necesidades educativas de los estudiantes, tanto en el entorno escolar como familiar (Aguilar Apaza y Valencia Teran, 2024, pp. 12–14). Sin embargo, en la actualidad, este servicio ya no se encuentra en funcionamiento dentro del Gabinete Psicopedagógico.
+
+\subsubsection*{Población beneficiaria}
+
+Los servicios del Gabinete están dirigidos a la comunidad universitaria y a la población externa. Entre sus beneficiarios se encuentran los estudiantes de la Carrera de Ciencias de la Educación, estudiantes de otras carreras de la UMSS, docentes, personal administrativo, instituciones educativas y familias que requieren atención u orientación psicopedagógica (Aguilar Apaza y Valencia Teran, 2024, p. 14).
+
+\subsection{Servicio de orientación vocacional y profesional}
+
+La orientación vocacional forma parte de los ámbitos de intervención contemplados en el Proyecto Gabinete Psicopedagógico (GAP), junto con la atención de dificultades de aprendizaje, el apoyo al desarrollo emocional y social y la educación inclusiva (Aguilar Apaza y Valencia Teran, 2024, p. 4).
+
+El servicio de orientación vocacional y profesional está dirigido principalmente a estudiantes y jóvenes a partir de los 16 años que presentan dudas o incertidumbre respecto a la elección de una carrera profesional. Su propósito es brindarles herramientas que les permitan reconocer sus intereses, aptitudes y características personales, contribuyendo a la toma de decisiones sobre su futuro académico y profesional.
+
+Actualmente, la atención se realiza de manera presencial mediante la aplicación de pruebas vocacionales en formato impreso. En el desarrollo de estas actividades participan la auxiliar de extensión del programa y los estudiantes que realizan sus prácticas preprofesionales en el Gabinete Psicopedagógico.
+
+La atención puede realizarse de manera individual o grupal, dependiendo de las características de los instrumentos de evaluación que se aplican y de las condiciones en las que se solicita el servicio. El horario de atención comprende desde las 9:00 hasta las 16:00 horas.
+
+En cuanto al costo del servicio, este varía según la modalidad de atención y la cantidad de participantes. Se contemplan tarifas diferenciadas para las solicitudes individuales, los grupos de personas y las instituciones educativas.
+
+El servicio constituye el ámbito específico de intervención del presente Proyecto de Grado. Sus procedimientos, instrumentos de evaluación y condiciones de funcionamiento serán abordados con mayor profundidad en el diagnóstico situacional.
+
+\chapter{FUNDAMENTACIÓN TEÓRICA}
+
+\section{Fundamentos de la orientación vocacional y profesional}
+
+\subsection{Conceptualización de la orientación vocacional y profesional}
+
+La elección de una carrera profesional constituye una decisión importante en la vida de las personas, especialmente durante la transición de la educación secundaria hacia la educación superior. En esta etapa surgen interrogantes relacionadas con los intereses personales, las capacidades y las posibilidades de formación. Ante estas circunstancias, la orientación vocacional y profesional representa un proceso de apoyo educativo que favorece la reflexión y la toma de decisiones.
+
+Molina Contreras (2004, p. 1), en su revisión conceptual sobre la orientación educativa, reconoce diferentes perspectivas que comprenden la orientación como un proceso de ayuda para la toma de decisiones vocacionales, la atención de situaciones personales y sociales y la intervención educativa. Desde esta perspectiva, la orientación vocacional forma parte de un proceso educativo más amplio, relacionado con el desarrollo integral de la persona.
+
+Por su parte, la Organización para la Cooperación y el Desarrollo Económicos (OCDE, 2004, p. 19) comprende la orientación profesional como un conjunto de servicios destinados a ayudar a las personas a tomar decisiones sobre su educación, formación y ocupación a lo largo de la vida, relacionando sus intereses y capacidades con las oportunidades educativas y laborales.
+
+A partir de estos aportes, la orientación vocacional puede entenderse como un proceso que favorece el autoconocimiento, mientras que la orientación profesional permite relacionar las características personales con las alternativas de formación y desempeño laboral. Ambas dimensiones se complementan y contribuyen a que la elección de una carrera responda a una decisión consciente e informada.
+
+En el presente Proyecto de Grado, se concibe la orientación vocacional y profesional como un proceso de apoyo educativo que integra el autoconocimiento, la evaluación de intereses y aptitudes, el acceso a información profesiográfica y la intervención del profesional orientador.
+
+Bajo esta concepción, las pruebas vocacionales constituyen herramientas de apoyo que proporcionan información relevante sobre las características del orientado. Sin embargo, sus resultados no determinan de manera definitiva la carrera que una persona debe estudiar, sino que contribuyen, mediante la interpretación profesional, a una elección autónoma y reflexiva.
+
+\subsection{Importancia y objetivos de la orientación vocacional y profesional}
+
+La importancia de la orientación vocacional y profesional radica en su contribución al desarrollo personal y académico de los jóvenes, particularmente cuando deben decidir qué carrera estudiar. Una elección realizada sin suficiente conocimiento de las propias capacidades o de las alternativas de formación puede generar inseguridad y dificultades durante la trayectoria académica.
+
+Desde una perspectiva educativa, la orientación permite que los jóvenes asuman un papel activo en la construcción de su futuro. No se trata únicamente de resolver dudas sobre una determinada profesión, sino de desarrollar capacidades que les permitan analizar sus posibilidades y tomar decisiones con mayor autonomía.
+
+La Organización para la Cooperación y el Desarrollo Económicos y la Comisión Europea (2006, p. 75) destacan que la orientación profesional busca desarrollar en las personas la capacidad de planificar su trayectoria educativa y laboral, considerando sus intereses, capacidades y objetivos personales. Asimismo, promueve la responsabilidad sobre el propio aprendizaje y el respeto a la libertad de elección.
+
+A partir de estos aportes y considerando el contexto educativo, se pueden establecer los siguientes objetivos de la orientación vocacional y profesional:
+
+\begin{itemize}
+  \item Favorecer el reconocimiento de los intereses, aptitudes y capacidades personales.
+  \item Fortalecer la autonomía y la responsabilidad en la toma de decisiones.
+  \item Facilitar el acceso a información sobre las alternativas de formación profesional.
+  \item Relacionar las características personales con las oportunidades educativas y laborales.
+  \item Contribuir a la construcción de un proyecto de vida acorde con las aspiraciones y posibilidades del orientado.
+\end{itemize}
+
+La importancia de este proceso no reside únicamente en ayudar a elegir una carrera, sino en proporcionar recursos que permitan al individuo comprender sus posibilidades, valorar diferentes alternativas y asumir con responsabilidad las decisiones relacionadas con su futuro académico y profesional.
+
+\subsection{Enfoques y teorías de la orientación vocacional}
+
+A lo largo del tiempo, la orientación vocacional ha sido estudiada desde diferentes perspectivas teóricas que buscan explicar cómo las personas construyen sus preferencias y toman decisiones relacionadas con su futuro profesional. Algunas teorías centran su atención en las características individuales, mientras que otras consideran la influencia del entorno y el desarrollo personal a lo largo de la vida.
+
+\subsubsection*{a) Enfoque de rasgos y factores de Frank Parsons}
+
+El enfoque de rasgos y factores, planteado por Frank Parsons en 1909, constituye uno de los primeros fundamentos de la orientación vocacional. Su propuesta establece una relación entre las características individuales de las personas y las exigencias de las distintas ocupaciones.
+
+Este enfoque considera tres elementos fundamentales: el conocimiento de las características personales, el conocimiento de las alternativas ocupacionales y el análisis de la correspondencia entre ambos. Desde esta perspectiva, la evaluación de intereses y aptitudes permite obtener información que contribuya a identificar opciones profesionales acordes con las características del individuo.
+
+Sin embargo, una de sus limitaciones consiste en considerar la elección vocacional como una decisión relativamente estable, prestando menor atención a los cambios personales y sociales que pueden producirse durante la vida.
+
+\subsubsection*{b) Teoría tipológica de John Holland}
+
+La teoría de Holland plantea que la elección profesional se encuentra relacionada con las características de la personalidad y los ambientes ocupacionales. Desde este enfoque, las personas tienden a buscar espacios de formación y trabajo en los que puedan expresar sus intereses, capacidades y preferencias.
+
+Holland establece seis tipos de personalidad y ambientes ocupacionales:
+
+\begin{itemize}
+  \item Realista: relacionado con actividades prácticas, técnicas y manuales.
+  \item Investigador: vinculado con el análisis, la investigación y la resolución de problemas.
+  \item Artístico: asociado con la creatividad y la expresión personal.
+  \item Social: orientado hacia la enseñanza, la comunicación y la ayuda a otras personas.
+  \item Emprendedor: relacionado con el liderazgo, la persuasión y la iniciativa.
+  \item Convencional: vinculado con la organización, el manejo de información y las actividades estructuradas.
+\end{itemize}
+
+Esta clasificación, conocida como modelo RIASEC, constituye una referencia para la evaluación de intereses vocacionales. Su aplicación permite explorar las preferencias del orientado sin limitar sus posibilidades a una única profesión.
+
+\subsubsection*{c) Teoría del desarrollo vocacional de Donald Super}
+
+A diferencia de los enfoques centrados en la correspondencia entre las características personales y las ocupaciones, Super comprende el desarrollo vocacional como un proceso evolutivo que se construye a lo largo de la vida.
+
+Esta teoría concede importancia al autoconcepto, entendido como la percepción que una persona tiene de sí misma, el cual se modifica mediante las experiencias personales, educativas y laborales.
+
+Durante la adolescencia, la exploración vocacional adquiere especial relevancia, debido a que los jóvenes comienzan a reconocer sus intereses, valorar diferentes alternativas de formación y construir expectativas sobre su futuro profesional.
+
+Desde esta perspectiva, la elección de una carrera no representa necesariamente una decisión definitiva, sino que forma parte de un proceso de desarrollo sujeto a cambios y nuevas experiencias.
+
+Estos aportes permiten comprender la orientación vocacional desde una perspectiva complementaria. Mientras Parsons destaca la relación entre las características personales y las ocupaciones, Holland profundiza en los intereses y ambientes profesionales, y Super incorpora el carácter evolutivo de las decisiones vocacionales. Su integración permite reconocer que la evaluación vocacional debe considerar tanto las características actuales del individuo como sus posibilidades de desarrollo personal y profesional.
+
+\subsection{Factores que intervienen en la elección vocacional y profesional}
+
+La elección de una carrera profesional no depende exclusivamente de los intereses y aptitudes de una persona. En esta decisión intervienen diferentes circunstancias del entorno familiar, social, educativo y económico que pueden favorecer o limitar las posibilidades de formación.
+
+Villalobos Veliz et al. (2026), mediante una revisión sistemática de 46 artículos científicos publicados entre 2021 y 2025, identifican cuatro grupos de factores que intervienen en la orientación vocacional de los estudiantes de educación secundaria:
+
+\textbf{a) Factores personales y psicológicos.} Comprenden los intereses, las motivaciones, las capacidades, la confianza en uno mismo y las aspiraciones profesionales. Estos elementos contribuyen al reconocimiento de las preferencias personales y a la construcción de una identidad vocacional.
+
+\textbf{b) Factores familiares y sociales.} La familia, las amistades y otras personas significativas influyen en las expectativas profesionales de los jóvenes. El apoyo familiar puede favorecer la elección de una carrera; sin embargo, la imposición de determinadas profesiones puede limitar la autonomía del orientado.
+
+\textbf{c) Factores educativos y académicos.} Se relacionan con las experiencias escolares, el rendimiento académico, la orientación proporcionada por los docentes y el acceso a información sobre las alternativas de formación profesional.
+
+\textbf{d) Factores económicos y laborales.} Comprenden las posibilidades económicas para continuar los estudios, las oportunidades de empleo, las expectativas salariales y las perspectivas de desarrollo profesional.
+
+Estos factores no actúan de manera aislada, sino que se relacionan entre sí durante la construcción de una decisión vocacional. Por ejemplo, un joven puede manifestar interés por determinada carrera, pero encontrar dificultades económicas o familiares que condicionen sus posibilidades de estudiarla.
+
+En sí, la orientación vocacional y profesional debe considerar tanto las características individuales del orientado como las condiciones de su entorno, evitando reducir la elección profesional únicamente a los resultados obtenidos mediante las pruebas vocacionales.
+
+\subsection{Proceso de orientación vocacional y profesional}
+
+La orientación vocacional y profesional comprende un conjunto de acciones organizadas que permiten al orientado conocer sus características personales, explorar alternativas de formación y reflexionar sobre las decisiones relacionadas con su futuro académico y profesional.
+
+El Ministerio de Educación del Ecuador (2023, p. 8) establece tres ejes fundamentales que intervienen en este proceso: el autoconocimiento, la información y la toma de decisiones. Estos elementos se encuentran relacionados y contribuyen al desarrollo de la identidad vocacional.
+
+\textbf{a) Autoconocimiento.} Comprende el reconocimiento de los intereses, aptitudes, habilidades, fortalezas y aspiraciones personales. Para favorecer este conocimiento, el profesional orientador puede recurrir a entrevistas, actividades de reflexión e instrumentos de evaluación vocacional, cuyos resultados permiten ampliar la comprensión de las características del orientado.
+
+\textbf{b) Información.} Consiste en la búsqueda y el análisis de información sobre las diferentes alternativas de formación académica y profesional. En este momento adquiere importancia el conocimiento de las carreras, los perfiles profesionales, los planes de estudio y las posibilidades de desempeño laboral.
+
+\textbf{c) Toma de decisiones.} Implica valorar las alternativas disponibles, considerando las características personales y las condiciones del entorno. El profesional orientador contribuye a este proceso mediante la interpretación de los resultados de la evaluación y la formulación de recomendaciones, respetando la autonomía del orientado.
+
+Estos tres ejes no deben comprenderse como etapas rígidas o independientes, puesto que el conocimiento personal y la exploración de alternativas pueden desarrollarse de manera simultánea. Por tanto, el proceso de orientación requiere una intervención organizada y flexible, en la que la evaluación vocacional, la información profesiográfica y el criterio profesional contribuyan a una elección fundamentada.
+
+\subsection{Instrumentos de evaluación vocacional y profesional}
+
+Los instrumentos de evaluación vocacional y profesional son recursos que permiten obtener información sobre los intereses, aptitudes, habilidades y otras características personales que intervienen en la elección de una carrera. Su utilización contribuye al conocimiento del orientado y proporciona elementos de análisis para la formulación de recomendaciones profesionales.
+
+Dentro de la evaluación vocacional se pueden distinguir procedimientos formales, como las pruebas estandarizadas, y procedimientos complementarios, como las entrevistas y la observación. La integración de la información obtenida mediante estos recursos permite comprender las características del orientado desde una perspectiva más amplia.
+
+\subsubsection*{a) Pruebas de intereses vocacionales}
+
+Permiten identificar las preferencias del individuo hacia determinadas actividades, áreas de conocimiento y campos ocupacionales. Su finalidad consiste en explorar aquellas opciones de formación profesional que despiertan mayor interés y motivación en el orientado.
+
+\subsubsection*{b) Pruebas de aptitudes}
+
+Están dirigidas a evaluar capacidades relacionadas con diferentes tipos de tareas, como el razonamiento verbal, numérico, abstracto, espacial y mecánico. Los resultados proporcionan información sobre las fortalezas y dificultades del individuo en las capacidades evaluadas.
+
+\subsubsection*{c) Instrumentos de evaluación de la personalidad}
+
+Permiten explorar características personales, formas de comportamiento y preferencias que pueden resultar relevantes para comprender la relación del orientado con determinados ambientes académicos y profesionales.
+
+\subsubsection*{d) Instrumentos complementarios}
+
+Comprenden entrevistas, cuestionarios y otros recursos que permiten conocer las experiencias educativas, expectativas, motivaciones y circunstancias personales del orientado. Su utilización complementa la información obtenida mediante las pruebas.
+
+La Comisión Internacional de Tests (ITC, 2000) establece que la utilización adecuada de los instrumentos de evaluación requiere considerar la fiabilidad de sus puntuaciones, las evidencias de validez para el propósito previsto, las características de la población evaluada y la preparación del profesional responsable de su aplicación e interpretación.
+
+Asimismo, la evaluación comprende procedimientos de aplicación, corrección, puntuación e interpretación. Cada uno debe desarrollarse de acuerdo con las especificaciones técnicas del instrumento, respetando las instrucciones, los criterios de calificación y los baremos correspondientes, cuando estos sean aplicables.
+
+En este sentido, los resultados de las pruebas vocacionales no deben analizarse de manera aislada ni utilizarse como criterios definitivos para determinar una profesión. Su interpretación requiere considerar las características personales y contextuales del orientado, de modo que la evaluación contribuya a una decisión académica y profesional fundamentada.
+
+\subsection{Información profesiográfica}
+
+La información profesiográfica constituye un componente de la orientación vocacional y profesional que permite conocer las características de las diferentes carreras, las alternativas de formación académica y las posibilidades de desempeño laboral. Su finalidad es proporcionar al orientado información que le permita valorar sus opciones antes de tomar una decisión.
+
+La Universidad Nacional Autónoma de México (UNAM, s. f.) señala que, para realizar una elección profesional informada, es importante conocer el perfil de ingreso, los planes de estudio, los requisitos académicos, el perfil de egreso y el campo laboral de las carreras de interés.
+
+A partir de este planteamiento, la información profesiográfica puede comprender los siguientes elementos:
+
+\begin{itemize}
+  \item Descripción de la carrera profesional.
+  \item Perfil de ingreso y egreso.
+  \item Plan de estudios y duración de la carrera.
+  \item Instituciones de educación superior que ofrecen la formación.
+  \item Requisitos y modalidades de ingreso.
+  \item Campo ocupacional y posibilidades de desempeño laboral.
+\end{itemize}
+
+El acceso a esta información permite que el orientado contraste sus intereses, aptitudes y expectativas con las características de las carreras que considera estudiar. Para ello, es necesario recurrir a fuentes institucionales confiables y actualizadas.
+
+En el contexto del presente proyecto, la información profesiográfica se concibe como un recurso complementario a las recomendaciones emitidas por el profesional orientador, facilitando la exploración de alternativas de formación sin sustituir la decisión personal del orientado.
+
+\section{Gestión de servicios psicopedagógicos mediante plataformas digitales}
+
+\subsection{Tecnologías digitales en el ámbito educativo}
+
+La incorporación de las tecnologías digitales en la educación ha generado nuevas posibilidades para acceder a la información, desarrollar actividades educativas y gestionar los servicios que ofrecen las instituciones. Su utilización no se limita a los procesos de enseñanza y aprendizaje, sino que también comprende actividades de evaluación, comunicación y organización de la información.
+
+La Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO, 2023, p. 22) sostiene que la incorporación de las tecnologías digitales debe responder a las necesidades educativas de los estudiantes, considerando criterios de pertinencia, equidad y sostenibilidad. Asimismo, destaca que estos recursos deben complementar la interacción humana y no sustituirla.
+
+Desde el ámbito psicopedagógico, las tecnologías digitales ofrecen posibilidades para organizar la información de los usuarios, facilitar la aplicación de instrumentos de evaluación, sistematizar resultados y proporcionar recursos informativos. Sin embargo, su utilidad depende de las condiciones en las que se incorporan y de su correspondencia con las necesidades del servicio.
+
+Por tanto, la integración de las tecnologías digitales en los procesos educativos y psicopedagógicos debe responder a una finalidad previamente establecida, considerando las condiciones de acceso de los usuarios y las competencias de los profesionales responsables. Su valor no reside únicamente en la innovación tecnológica, sino en su capacidad para contribuir a la mejora de los procesos educativos.
+
+\subsection{Plataformas digitales de orientación vocacional y profesional}
+
+Las plataformas digitales de orientación vocacional y profesional constituyen entornos tecnológicos que permiten integrar diferentes recursos y herramientas destinados a facilitar el desarrollo de este proceso. A diferencia de una prueba vocacional disponible en internet, una plataforma integral puede reunir funciones de evaluación, procesamiento de resultados, gestión de información y acceso a recursos profesiográficos.
+
+La Organización para la Cooperación y el Desarrollo Económicos (OCDE, 2024, p. 6) identifica diferentes niveles de incorporación de las tecnologías digitales en la orientación profesional. Estos comprenden desde la utilización de herramientas digitales como complemento de las actividades presenciales hasta su integración en los servicios de orientación y el desarrollo de nuevas modalidades de atención mediante recursos tecnológicos.
+
+Desde esta perspectiva, las plataformas digitales pueden facilitar tanto las actividades del orientado como las tareas que desarrolla el profesional responsable. Su utilización permite reunir en un mismo entorno recursos que anteriormente podían encontrarse dispersos o gestionarse mediante diferentes procedimientos.
+
+Por su parte, la Organización Internacional del Trabajo (OIT, 2022) señala que la digitalización de los servicios de orientación profesional debe responder a las necesidades de los usuarios y a las características del contexto en el que se desarrolla el servicio, procurando mejorar su accesibilidad, calidad y pertinencia.
+
+En este sentido, el diseño de una plataforma de orientación vocacional y profesional requiere considerar la facilidad de uso, la organización de sus funciones, la confiabilidad de la información y las condiciones de acceso de los usuarios.
+
+La incorporación de estos recursos no implica sustituir al profesional orientador. Por el contrario, representa una alternativa para facilitar el desarrollo de sus actividades, manteniendo bajo su responsabilidad la interpretación de los resultados y la formulación de recomendaciones vocacionales.
+
+\subsection{Digitalización de instrumentos de evaluación y procesamiento de resultados}
+
+La digitalización de los instrumentos de evaluación consiste en pasar las pruebas impresas a un formato digital, lo que permite registrar las respuestas, calcular las puntuaciones y presentar los resultados de manera organizada.
+
+La Comisión Internacional de Tests (ITC, 2005, pp. 11–12) señala que, al adaptar una prueba impresa a un formato digital, es necesario comprobar que ambas versiones sean equivalentes y que el cambio de formato no afecte las características del instrumento ni sus resultados.
+
+En la orientación vocacional y profesional, el uso de herramientas digitales permite realizar el recuento de respuestas y calcular las puntuaciones de acuerdo con los criterios establecidos en los manuales de cada prueba. Esto puede reducir el tiempo que se dedica a la corrección manual y disminuir los errores de cálculo.
+
+Si bien estas herramientas facilitan la corrección de las pruebas, es el profesional quien debe revisar e interpretar los resultados, tomando en cuenta las características personales del orientado antes de formular las recomendaciones vocacionales.
+
+Por ello, al digitalizar las pruebas es necesario respetar las instrucciones de aplicación, los criterios de calificación y las autorizaciones de uso de cada instrumento.
+
+\subsection{Gestión digital de expedientes e informes}
+
+La gestión digital de expedientes e informes comprende el registro, la organización y el almacenamiento de documentos mediante herramientas tecnológicas. En el ámbito psicopedagógico, permite reunir en un mismo espacio la información personal del orientado, los resultados de las evaluaciones y los informes elaborados por el profesional.
+
+El Consejo Internacional de Archivos (s. f., p. 20) señala que los documentos electrónicos deben reunir cuatro características fundamentales: autenticidad, fiabilidad, integridad y disponibilidad. Estas características permiten conservar información confiable, proteger su contenido y facilitar su consulta cuando sea necesario.
+
+En el proceso de orientación vocacional y profesional, contar con expedientes digitales puede facilitar la búsqueda de información, evitar la duplicación de registros y reducir el riesgo de pérdida de documentos. Asimismo, disponer de los resultados de las evaluaciones de manera organizada puede facilitar la elaboración de informes y recomendaciones vocacionales.
+
+Debido al carácter personal de la información que contienen estos documentos, es necesario establecer medidas de seguridad que permitan controlar el acceso, proteger los datos y evitar modificaciones no autorizadas.
+
+De esta manera, la gestión digital de expedientes e informes facilita la organización del trabajo del profesional orientador y contribuye al resguardo de la información de las personas atendidas.
+
+\subsection{Recursos digitales de información profesiográfica}
+
+Los recursos digitales de información profesiográfica permiten a los jóvenes conocer diferentes alternativas de formación mediante páginas web institucionales, catálogos de carreras, portales educativos y materiales audiovisuales. Estos recursos facilitan la búsqueda de información y ofrecen la posibilidad de comparar las características de distintas carreras antes de tomar una decisión.
+
+La Organización para la Cooperación y el Desarrollo Económicos (OCDE, 2024, p. 8) señala que las tecnologías digitales han ampliado el acceso a información relacionada con las ocupaciones, los requisitos de formación y las oportunidades laborales. Además, permiten que los estudiantes consulten estos contenidos dentro y fuera de los espacios educativos.
+
+Sin embargo, disponer de una gran cantidad de información en internet no significa que toda sea confiable o adecuada para las necesidades del orientado. La OCDE (2024, p. 19) destaca la importancia de desarrollar capacidades que permitan buscar, comparar y valorar la información disponible en medios digitales.
+
+Por esta razón, los recursos profesiográficos deben presentar información clara, actualizada y respaldada por fuentes oficiales, como los portales de universidades e instituciones de educación superior. También es importante que los contenidos estén organizados de manera sencilla para facilitar su búsqueda y comprensión.
+
+En el proceso de orientación vocacional y profesional, estos recursos pueden complementar las recomendaciones del profesional orientador, permitiendo que los jóvenes conozcan con mayor detalle las carreras sugeridas, revisen sus planes de estudio y comparen las alternativas de formación disponibles antes de realizar su elección.
+
+\subsection{Consideraciones éticas, técnicas y de confidencialidad}
+
+El uso de tecnologías digitales en la orientación vocacional y profesional implica una serie de responsabilidades relacionadas con el manejo de la información personal, la aplicación de las pruebas y la comunicación de los resultados. Por esta razón, es necesario considerar aspectos que permitan proteger al orientado y mantener la calidad del servicio.
+
+La Comisión Internacional de Tests y la Asociación de Editores de Tests (2025, pp. 1–2) señalan que la evaluación mediante tecnologías digitales debe considerar la validez, la fiabilidad, la accesibilidad, la seguridad y la privacidad de la información.
+
+\subsubsection*{a) Consideraciones éticas}
+
+El orientado debe conocer la finalidad de las evaluaciones, el uso que se dará a sus datos y la manera en que se comunicarán los resultados. Asimismo, es importante contar con su consentimiento informado y, cuando corresponda, con la autorización de sus padres o tutores.
+
+También se debe respetar la libertad del orientado para elegir una carrera, evitando que los resultados de las pruebas sean presentados como decisiones definitivas sobre su futuro profesional.
+
+\subsubsection*{b) Consideraciones técnicas}
+
+La aplicación de pruebas mediante recursos digitales requiere comprobar el funcionamiento de los instrumentos, la exactitud de las puntuaciones y las condiciones en las que se desarrolla la evaluación. También es necesario tomar en cuenta las dificultades de acceso a internet, la disponibilidad de dispositivos y la facilidad de uso de las herramientas digitales.
+
+Otro aspecto importante es respetar los derechos de autor y contar con las autorizaciones correspondientes antes de reproducir o adaptar los instrumentos de evaluación.
+
+\subsubsection*{c) Confidencialidad de la información}
+
+Los datos personales, las respuestas de las pruebas y los informes vocacionales deben manejarse de manera reservada. Para ello, es necesario establecer medidas que permitan controlar quién puede consultar, registrar o modificar la información.
+
+El resguardo de los datos no solo responde a una necesidad técnica, sino también a la responsabilidad profesional de proteger la privacidad y mantener la confianza de las personas que acuden al servicio de orientación vocacional y profesional.
+
+\chapter{DIAGNÓSTICO SITUACIONAL}
+
+\section{Identificación, descripción y formulación del problema}
+
+El Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón brinda el servicio de orientación vocacional y profesional a estudiantes y jóvenes que necesitan conocer sus intereses, aptitudes y características personales antes de elegir una carrera profesional. Este servicio se desarrolla de manera individual y grupal, mediante diferentes sesiones en las que se realizan entrevistas, actividades de reflexión y pruebas de evaluación vocacional.
+
+Para conocer la situación actual de este servicio, se realizaron entrevistas a dos practicantes y una auxiliar de extensión de Psicopedagogía, quienes participan directamente en las actividades de orientación vocacional y profesional. A partir de sus experiencias, se pudieron conocer los procedimientos que siguen, los materiales que utilizan y las dificultades que encuentran durante el desarrollo de sus actividades.
+
+Actualmente, gran parte de las pruebas de orientación vocacional se aplica mediante cuadernillos y hojas de respuestas impresas. Una vez terminada la aplicación, los practicantes deben revisar las respuestas, realizar el recuento, calcular las puntuaciones y consultar las tablas de corrección correspondientes a cada instrumento. Estas actividades requieren tiempo y atención, especialmente cuando se trabaja con grupos de estudiantes de unidades educativas.
+
+Una de las principales dificultades identificadas se encuentra en la corrección manual de las pruebas. Según la información recogida, este procedimiento puede resultar cansador cuando se tiene una cantidad considerable de evaluaciones por revisar. Además, existe la posibilidad de cometer errores durante el recuento de respuestas y el cálculo de las puntuaciones, lo que puede afectar los resultados y la elaboración de los informes vocacionales.
+
+En las orientaciones grupales, estas dificultades son más frecuentes debido a la cantidad de estudiantes atendidos y al tiempo disponible para corregir las pruebas y entregar los informes. A esto se suma la necesidad de contar con materiales impresos para cada estudiante, los cuales deben prepararse antes de cada sesión.
+
+Otra dificultad se relaciona con la información profesiográfica que se proporciona al finalizar el proceso de orientación vocacional. De acuerdo con la auxiliar de extensión, existe una disponibilidad limitada de materiales sobre carreras profesionales y algunos de ellos necesitan actualizarse. Esta situación dificulta brindar información complementaria que permita a los orientados conocer mejor las opciones de formación profesional relacionadas con los resultados y las recomendaciones recibidas.
+
+Si bien el Gabinete Psicopedagógico cuenta con instrumentos y procedimientos para desarrollar el servicio de orientación vocacional y profesional, las dificultades mencionadas muestran la necesidad de mejorar algunas de sus actividades, principalmente aquellas relacionadas con la aplicación de pruebas, la corrección, el procesamiento de resultados y el acceso a información profesiográfica.
+
+Se formula el siguiente problema:
+
+\begin{quote}
+\itshape Dificultades en la aplicación de pruebas vocacionales, demoras y posibles errores en la corrección y procesamiento de resultados, así como limitaciones en el acceso a información profesiográfica, en el servicio de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón.
+\end{quote}
+
+\begin{figure}[H]
+\caption{Árbol de problemas del servicio de orientación vocacional y profesional del Gabinete Psicopedagógico}\label{fig:arbol-problemas}
+\centering
+\includegraphics[width=0.85\textwidth]{img/arbol-problemas.png}
+\nota{Elaboración propia a partir del análisis de las tres entrevistas realizadas a los practicantes y a la auxiliar de extensión del Gabinete Psicopedagógico, con apoyo de inteligencia artificial para el diseño gráfico.}
+\end{figure}
+
+\section{Justificación y relevancia del problema}
+
+La orientación vocacional y profesional cumple un papel importante en la formación de los estudiantes y jóvenes, ya que les ayuda a conocer sus capacidades, intereses y características personales antes de elegir una carrera. Para brindar este servicio, es necesario contar con recursos y procedimientos que faciliten la aplicación de las pruebas, la revisión de los resultados y el acceso a información sobre las diferentes opciones de formación profesional.
+
+Las dificultades identificadas en el Gabinete Psicopedagógico muestran la necesidad de revisar y mejorar algunos de los procedimientos que se llevan a cabo durante la orientación vocacional y profesional. La corrección manual de las pruebas, el tiempo que requiere la elaboración de los informes y la falta de materiales profesiográficos actualizados son aspectos que merecen atención, tanto por las condiciones de trabajo de los practicantes como por las necesidades de las personas que reciben el servicio.
+
+Por esta razón, resulta importante abordar el problema desde una perspectiva social, académica y disciplinar, tomando en cuenta los beneficios que puede generar la mejora del servicio para los orientados, los practicantes y el Gabinete Psicopedagógico.
+
+\subsection{Justificación social}
+
+Elegir una carrera profesional es una de las decisiones importantes que deben tomar los estudiantes al finalizar la educación secundaria. Sin embargo, no todos tienen claridad sobre lo que desean estudiar, conocen sus capacidades o cuentan con suficiente información sobre las carreras que ofrecen las instituciones de educación superior.
+
+En este sentido, el servicio de orientación vocacional y profesional del Gabinete Psicopedagógico representa un espacio de apoyo para los jóvenes que necesitan ayuda durante este proceso. La atención que reciben les permite conocer sus fortalezas, reconocer sus intereses y considerar diferentes alternativas de formación de acuerdo con sus características personales.
+
+Atender las dificultades encontradas en este servicio es importante porque las demoras y los posibles errores durante la corrección de las pruebas pueden afectar la información que reciben los orientados. Del mismo modo, contar con materiales profesiográficos actualizados les permitiría conocer mejor las carreras, sus características y las instituciones donde pueden continuar sus estudios.
+
+La incorporación de recursos digitales podría facilitar algunas actividades del proceso de orientación vocacional, especialmente en las evaluaciones grupales que se realizan en las unidades educativas. También permitiría ofrecer a los jóvenes otras formas de consultar información sobre las opciones de formación profesional, tomando en cuenta sus posibilidades de acceso a la tecnología.
+
+\subsection{Justificación académica-disciplinar}
+
+Desde el campo de las Ciencias de la Educación, la orientación vocacional y profesional forma parte de las actividades que se desarrollan en el área de la Psicopedagogía, donde se busca conocer las características de las personas y brindarles apoyo durante su formación y desarrollo personal.
+
+El Gabinete Psicopedagógico constituye un espacio donde los estudiantes de la Carrera de Ciencias de la Educación ponen en práctica los conocimientos adquiridos durante su formación académica. A través de las actividades de orientación vocacional, los practicantes desarrollan habilidades para aplicar instrumentos de evaluación, corregir pruebas, interpretar resultados y elaborar informes con recomendaciones.
+
+No obstante, las dificultades encontradas durante la corrección manual de las pruebas muestran la necesidad de contar con herramientas que faciliten estas actividades. El tiempo que los practicantes dedican al recuento de respuestas y al cálculo de puntuaciones podría aprovecharse también para revisar los resultados, conocer mejor las características de los orientados y preparar las recomendaciones vocacionales.
+
+La incorporación de herramientas digitales en este ámbito requiere conocimientos pedagógicos, psicopedagógicos y tecnológicos. No se trata únicamente de trasladar las pruebas impresas a un formato digital, sino de respetar sus instrucciones, criterios de corrección y condiciones de aplicación, manteniendo la interpretación de los resultados bajo responsabilidad del profesional correspondiente.
+
+\section{Objetivos del diagnóstico}
+
+\subsection{Objetivo general}
+
+Analizar la situación actual del proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón, mediante la identificación de sus procedimientos, dificultades y necesidades, con el fin de fundamentar una propuesta de mejora del servicio.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+  \item Describir los procedimientos y las etapas que se desarrollan actualmente en el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico.
+  \item Identificar los instrumentos de evaluación vocacional y profesional utilizados, así como los procedimientos empleados para su aplicación, corrección e interpretación de resultados.
+  \item Determinar las dificultades y necesidades existentes en la aplicación de pruebas vocacionales, el procesamiento de resultados, la elaboración de informes, la gestión de información y el seguimiento de los orientados.
+\end{enumerate}
+\section{Diseño metodológico del diagnóstico}
+
+Para conocer la situación actual del servicio de orientación vocacional y profesional del Gabinete Psicopedagógico, se recogió información de las personas que participan directamente en sus actividades. El diagnóstico permitió conocer los procedimientos de atención, los instrumentos de evaluación que se utilizan y las dificultades que se presentan durante la aplicación de pruebas, la corrección de resultados y la elaboración de informes.
+
+El diseño metodológico comprende el enfoque y tipo de estudio, las unidades de análisis, los participantes, las técnicas e instrumentos utilizados y los procedimientos para recoger y organizar la información.
+
+\subsection{Enfoque y tipo de estudio}
+
+El diagnóstico tiene un enfoque cualitativo, ya que se busca conocer la situación del servicio de orientación vocacional y profesional desde la experiencia de los practicantes y de la auxiliar de extensión de Psicopedagogía.
+
+Se eligió este enfoque porque permite conocer, a través de las propias palabras de los participantes, cómo realizan su trabajo, qué dificultades encuentran y qué aspectos consideran que se deberían mejorar.
+
+El estudio es de tipo descriptivo, porque se centra en describir cómo se desarrolla actualmente el servicio, desde la atención inicial de los orientados hasta la aplicación de las pruebas, la corrección de las respuestas y la entrega de los informes vocacionales. También se toma en cuenta la disponibilidad de materiales profesiográficos.
+
+De esta manera, se busca conocer las condiciones en las que se trabaja dentro del Gabinete Psicopedagógico, sin intervenir ni modificar los procedimientos que se llevan a cabo.
+
+\subsection{Población, muestra participante de la investigación y unidades de análisis}
+
+Para realizar el diagnóstico se contó con la participación de tres practicantes y una auxiliar de extensión del área de Psicopedagogía del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación.
+
+Se tomó en cuenta a estas personas porque participan directamente en el servicio de orientación vocacional y profesional, conocen los procedimientos que se siguen y las dificultades que se presentan durante el desarrollo de sus actividades.
+
+De los cuatro participantes, se dispone del registro de tres entrevistas, correspondientes a dos practicantes y una auxiliar de extensión. Estas entrevistas constituyen la base para la organización, el análisis y la interpretación de la información del diagnóstico.
+
+Para mantener la confidencialidad de los participantes, se utilizaron códigos en lugar de sus nombres.
+
+\subsubsection*{Unidad de análisis}
+
+La unidad de análisis del diagnóstico es el proceso de orientación vocacional y profesional que se desarrolla en el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón.
+
+Dentro de este proceso, se toma en cuenta la forma en que se aplican las pruebas vocacionales, los materiales que se utilizan, la corrección de las respuestas, el cálculo de las puntuaciones, la elaboración de los informes y la información profesiográfica que se brinda a los orientados.
+
+Para conocer estos aspectos, se recurrió a la experiencia de los practicantes y de la auxiliar de extensión de Psicopedagogía, quienes participan directamente en las actividades del servicio.
+
+\subsection{Métodos, técnicas e instrumentos para la recolección de datos}
+
+\subsubsection*{Método}
+
+Se recurrió al método de análisis y síntesis para organizar, relacionar y comprender la información recogida durante el diagnóstico.
+
+\subsubsection*{Técnica}
+
+Se utilizó la entrevista semiestructurada, porque permite conocer las experiencias, opiniones y dificultades de los participantes mediante una conversación flexible.
+
+\subsubsection*{Instrumento}
+
+Se empleó una guía de entrevista con preguntas abiertas, orientadas a conocer los procedimientos, instrumentos de evaluación, dificultades y necesidades del servicio de orientación vocacional y profesional del Gabinete Psicopedagógico.
+
+\subsection{Procedimientos para la recolección y sistematización de datos}
+
+Para recoger la información del diagnóstico, primero se elaboró la guía de entrevista tomando en cuenta los objetivos planteados. Posteriormente, se realizaron las entrevistas a los practicantes y a la auxiliar de extensión de Psicopedagogía del Gabinete Psicopedagógico.
+
+Una vez realizadas las entrevistas, se procedió a revisar las tres transcripciones disponibles y se asignaron códigos a los participantes para mantener la confidencialidad de sus datos.
+
+Para la sistematización de la información, las respuestas se organizarán en una matriz de categorías de análisis, lo que permitirá comparar las experiencias de los participantes, reconocer las coincidencias y diferencias en sus respuestas e identificar las principales dificultades y necesidades del servicio.
+
+\section{Presentación, análisis e interpretación de datos del diagnóstico}
+
+La información que se presenta a continuación fue recogida mediante las entrevistas realizadas a los practicantes y a la auxiliar de extensión de Psicopedagogía del Gabinete Psicopedagógico.
+
+Para facilitar su análisis, las respuestas de las tres entrevistas disponibles se organizaron en siete categorías, tomando en cuenta los objetivos del diagnóstico. Esta organización permitió comparar las experiencias de los participantes, conocer sus puntos de vista e identificar las principales dificultades y necesidades del servicio de orientación vocacional y profesional.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Proceso de orientación vocacional y profesional del Gabinete Psicopedagógico}\label{tab:1}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & La atención individual se realiza entre tres y cuatro sesiones, en las que se aplican diferentes pruebas para conocer las aptitudes, el carácter y los intereses profesionales del orientado. \\
+E2 – Practicante & El proceso comienza brindando información al estudiante o a su familiar. Posteriormente, se realiza una entrevista inicial, actividades de reflexión, aplicación de pruebas y entrega del informe con recomendaciones vocacionales. \\
+E3 – Auxiliar de extensión & El servicio se desarrolla de manera individual y grupal. La atención individual comprende entre cuatro y cinco sesiones, mientras que la grupal se organiza en cuatro sesiones, según el tiempo disponible en las unidades educativas. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas a los practicantes y a la auxiliar de extensión del Gabinete Psicopedagógico.}
+
+Con base en las respuestas de los entrevistados, se puede conocer que el Gabinete Psicopedagógico cuenta con varias actividades organizadas para llevar a cabo la orientación vocacional y profesional. Estas actividades comprenden la entrevista inicial, la sensibilización, la aplicación de pruebas, la interpretación de resultados y la entrega del informe vocacional.
+
+Un aspecto que se destaca es la diferencia entre la atención individual y grupal. En la atención individual existe mayor flexibilidad para conocer al orientado y aplicar otras pruebas cuando sea necesario. Por otro lado, en la atención grupal se debe cumplir con las sesiones programadas, debido al tiempo que disponen las unidades educativas.
+
+Si bien ambas modalidades tienen el mismo propósito, las condiciones de trabajo son diferentes, principalmente en cuanto al tiempo disponible y la posibilidad de adaptar las actividades a las necesidades de cada orientado.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Instrumentos utilizados en el servicio de orientación vocacional y profesional}\label{tab:2}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & Utiliza la entrevista inicial, el inventario de intereses vocacionales, el test de carácter y las pruebas de aptitudes. \\
+E2 – Practicante & Menciona la batería caracterológica, las pruebas de personalidad y aptitudes, el dibujo de la figura humana (DFH) y el FODA. \\
+E3 – Auxiliar de extensión & En la atención grupal utiliza las pruebas PMA, IPPR y Holland, junto con el proyecto de vida y un cuestionario inicial. En la atención individual incorpora el cuestionario caracterológico, el test de inteligencias múltiples y otras pruebas según las necesidades del orientado. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas en el Gabinete Psicopedagógico.}
+
+Los entrevistados coinciden en el uso de pruebas que permiten conocer las aptitudes, los intereses y las características personales de los orientados.
+
+La selección de los instrumentos depende de las necesidades de cada persona y de la modalidad de atención. En las sesiones individuales existe mayor flexibilidad para incorporar otras pruebas, mientras que en las grupales se toman en cuenta el tiempo disponible y la planificación establecida.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Aplicación de pruebas vocacionales y dificultades identificadas}\label{tab:3}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & Requiere un ambiente cómodo, sin distracciones, mesas, sillas, cronómetro, cuadernillos y hojas de respuestas. \\
+E2 – Practicante & Utiliza materiales impresos y recursos didácticos. Las principales dificultades son la falta de tiempo, espacio y equipos audiovisuales en las unidades educativas. \\
+E3 – Auxiliar de extensión & Aplica las pruebas mediante cuadernillos impresos y hojas de respuestas. En las sesiones grupales, algunos estudiantes escriben en los cuadernillos, lo que genera la necesidad de volver a imprimirlos. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas.}
+
+Las respuestas muestran que la aplicación de las pruebas vocacionales depende principalmente del uso de materiales impresos. Si bien en la atención individual no se presentan mayores dificultades, en las sesiones grupales se necesita preparar una mayor cantidad de materiales y, en algunos casos, volver a imprimirlos.
+
+También se identificaron dificultades relacionadas con el tiempo y el espacio disponible en las unidades educativas. Estas condiciones muestran la necesidad de buscar alternativas que faciliten la preparación y aplicación de las pruebas vocacionales.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Corrección y procesamiento de resultados de las pruebas vocacionales}\label{tab:4}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & La corrección se realiza después de cada sesión, utilizando las hojas de respuestas y las tablas de puntuación de cada prueba. \\
+E2 – Practicante & Compara las respuestas con las claves de corrección. Señala que este procedimiento requiere aproximadamente media hora por prueba. \\
+E3 – Auxiliar de extensión & La corrección y el recuento de respuestas se realizan manualmente, lo que genera cansancio, demoras y posibles errores, especialmente en las evaluaciones grupales. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas.}
+
+Las respuestas muestran que la corrección manual de las pruebas requiere tiempo, concentración y una revisión cuidadosa de las puntuaciones. Esta actividad resulta más complicada cuando se trabaja con grupos numerosos de estudiantes.
+
+El cansancio, la poca experiencia de algunos practicantes y el tiempo limitado para entregar los informes pueden ocasionar errores durante la corrección. Esta situación refleja la necesidad de contar con herramientas que faciliten el cálculo de las puntuaciones y el procesamiento de los resultados.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Gestión de información y elaboración de informes vocacionales}\label{tab:5}\\
+% REVISAR: en el .docx original esta tabla tiene exactamente las mismas filas que la Tabla 4.
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & La corrección se realiza después de cada sesión, utilizando las hojas de respuestas y las tablas de puntuación de cada prueba. \\
+E2 – Practicante & Compara las respuestas con las claves de corrección. Señala que este procedimiento requiere aproximadamente media hora por prueba. \\
+E3 – Auxiliar de extensión & La corrección y el recuento de respuestas se realizan manualmente, lo que genera cansancio, demoras y posibles errores, especialmente en las evaluaciones grupales. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas.}
+
+\pendiente{Las respuestas de esta tabla son iguales a las de la Tabla 4 en el documento original; reemplazarlas por las respuestas sobre gestión de información e informes.}
+
+Los entrevistados coinciden en que los informes vocacionales se elaboran a partir de los resultados de las diferentes pruebas aplicadas, tomando en cuenta las características personales de cada orientado.
+
+Este trabajo requiere organizar y relacionar la información obtenida para llegar a conclusiones y brindar recomendaciones. Por ello, contar con herramientas que faciliten el registro y la organización de los resultados podría ayudar a los practicantes durante la elaboración de los informes.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Disponibilidad y acceso a información profesiográfica}\label{tab:6}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & Menciona que se brindan recomendaciones vocacionales, pero no especifica los materiales profesiográficos utilizados. \\
+E2 – Practicante & Proporciona folletos e información sobre facultades, universidades y ferias profesionales, según los intereses del orientado. \\
+E3 – Auxiliar de extensión & Señala que existen pocos materiales profesiográficos y que es necesario actualizar los recursos disponibles. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas.}
+
+Las respuestas muestran que el Gabinete Psicopedagógico brinda información sobre las opciones de formación profesional. Sin embargo, la disponibilidad limitada de materiales y la necesidad de actualizarlos son dificultades señaladas por la auxiliar de extensión.
+
+Esta situación refleja la necesidad de contar con información profesiográfica actualizada y de fácil acceso, que permita a los orientados conocer mejor las carreras relacionadas con las recomendaciones recibidas.
+
+{\small\setstretch{1.0}
+\begin{longtable}{@{}L{4.2cm}J{11.2cm}@{}}
+\caption{Necesidades de digitalización del servicio de orientación vocacional y profesional}\label{tab:7}\\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\textit{(continuación)}} \\
+\toprule
+\textbf{Participante} & \textbf{Respuestas sistematizadas} \\
+\midrule
+\endhead
+E1 – Practicante & Sugiere contar con una plataforma que permita acceder a los informes vocacionales de forma digital y mantener contacto con el orientador. \\
+E2 – Practicante & Propone incorporar actividades digitales personalizadas, tomando en cuenta los intereses y las necesidades de cada orientado. \\
+E3 – Auxiliar de extensión & Sugiere digitalizar las pruebas, automatizar la corrección y el cálculo de puntuaciones, organizar los resultados y contar con información profesiográfica actualizada. \\
+\bottomrule
+\end{longtable}}
+\nota{Elaboración propia a partir de las entrevistas realizadas.}
+
+Los entrevistados consideran que el uso de herramientas digitales podría facilitar diferentes actividades del servicio de orientación vocacional y profesional.
+
+Entre las necesidades identificadas se destacan la digitalización de las pruebas, la corrección automática, la organización de los resultados, el acceso a los informes y la disponibilidad de información profesiográfica actualizada. Estas herramientas podrían facilitar el trabajo de los practicantes, manteniendo la interpretación de los resultados y las recomendaciones bajo responsabilidad del profesional.
+
+\section{Conclusiones diagnósticas}
+
+A través del diagnóstico realizado en el Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación, se pudo conocer de manera más cercana cómo se desarrolla el servicio de orientación vocacional y profesional, tomando en cuenta las experiencias de las personas que participan directamente en este proceso.
+
+En cuanto al desarrollo del servicio, se identificó que existe una organización de las actividades que permite conocer las características, habilidades e intereses de cada orientado. Sin embargo, las condiciones de trabajo son diferentes cuando se realiza una atención individual o grupal, debido principalmente al tiempo disponible, la cantidad de estudiantes y los recursos que proporcionan las unidades educativas.
+
+Respecto a las pruebas vocacionales, se conoció que los practicantes utilizan diferentes instrumentos para evaluar las aptitudes, los intereses y la personalidad de los orientados. Gran parte de este trabajo se realiza con materiales impresos, desde la aplicación de las pruebas hasta la corrección y el cálculo de las puntuaciones. Una de las mayores dificultades se encuentra en la corrección manual, ya que requiere tiempo, concentración y cuidado para evitar errores que puedan afectar los resultados y la elaboración de los informes.
+
+Otro aspecto importante es la información profesiográfica que se brinda a los orientados después de conocer sus resultados. Si bien se proporciona información sobre algunas carreras e instituciones de educación superior, se identificó la necesidad de contar con materiales más actualizados que ayuden a los estudiantes a conocer sus posibilidades de formación profesional antes de tomar una decisión.
+
+Por otra parte, los entrevistados mostraron interés en incorporar herramientas digitales que faciliten sus actividades, principalmente en la aplicación de pruebas, la corrección, la organización de los resultados y el acceso a los informes vocacionales.
+
+A partir de estas necesidades, se plantea el desarrollo de una plataforma integral en línea como una alternativa para apoyar el trabajo que actualmente se realiza en el Gabinete Psicopedagógico. Con esta propuesta no se pretende reemplazar el trabajo del orientador, sino brindarle herramientas que faciliten sus actividades y contribuyan a mejorar el servicio que reciben los estudiantes.
+
+\chapter{DISEÑO Y PLANIFICACIÓN DEL PROYECTO}
+
+\section{Denominación del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Naturaleza del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Descripción del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Fundamentación (justificación)}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Unidad de Planificación}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Localización física y cobertura geográfica}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Finalidad del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Diseñar una plataforma integral en línea para apoyar el proceso de orientación vocacional y profesional del Gabinete Psicopedagógico de la Carrera de Ciencias de la Educación de la Universidad Mayor de San Simón, mediante la integración de herramientas digitales para la aplicación de pruebas, el procesamiento de resultados, la gestión de informes y el seguimiento de los orientados, bajo la supervisión del profesional responsable.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+  \item Establecer los requerimientos funcionales y la estructura general de la plataforma integral en línea, considerando las necesidades identificadas en el diagnóstico.
+  \item Diseñar un módulo digital para la administración y aplicación de instrumentos de evaluación vocacional y profesional, que permita el registro, procesamiento y presentación de resultados para facilitar su interpretación por parte del profesional responsable, considerando las condiciones técnicas y autorizaciones correspondientes.
+  \item Estructurar un módulo de gestión digital de expedientes e informes de orientación vocacional y profesional, que permita organizar, almacenar y resguardar la información de los orientados.
+  \item Proponer un módulo de seguimiento y acompañamiento profesional que facilite el registro de recomendaciones, la comunicación con los orientados y el acceso a información profesiográfica.
+\end{enumerate}
+\section{Metas}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Beneficiarios}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Enfoque y metodología del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Enfoque teórico del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Métodos y técnicas}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Productos y resultados esperados}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Planificación y organización}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Fases o componentes del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Plan operativo o plan de acción}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Cronograma de actividades}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Administración del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Recursos}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Presupuesto y costos}
+
+\pendiente{Pendiente de desarrollo.}
+
+\subsection{Estructura organizativa y de gestión}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Criterios de factibilidad, viabilidad técnica del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Proceso de monitoreo y evaluación del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\section{Consideraciones y recomendaciones para la implementación del proyecto}
+
+\pendiente{Pendiente de desarrollo.}
+
+\chapter*{REFERENCIAS BIBLIOGRÁFICAS}
+\addcontentsline{toc}{chapter}{REFERENCIAS BIBLIOGRÁFICAS}
+
+\begin{hangparas}{1.27cm}{1}
+Aguilar Apaza, G. y Valencia Teran, J. J. (2024). \textit{Proyecto Gabinete Psicopedagógico (GAP)} [Documento institucional interno]. Carrera de Ciencias de la Educación, Facultad de Humanidades y Ciencias de la Educación, Universidad Mayor de San Simón.
+
+Apaza Quispe, M. (2016). \textit{Factores que inciden en la elección de la carrera universitaria en estudiantes de Ciencias de la Educación de la UPEA} [Tesis de grado, Universidad Pública de El Alto]. Repositorio Institucional de la Universidad Pública de El Alto. \url{https://repositorio.upea.bo/jspui/handle/123456789/934}
+
+Cámara de Industria, Comercio y Servicios de Cochabamba. (2025). \textit{Censo nacional de población y vivienda 2024: Una radiografía de la transformación demográfica de Bolivia}. \url{https://icam.bo/censo-nacional-de-poblacion-y-vivienda-2024-una-radiografia-de-la-transformacion-demografica-de-bolivia/}
+
+Chacha Molina, K. A. y Cabezas Miranda, E. A. (2021). \textit{Desarrollo de una plataforma informática para el análisis y estudio de orientación vocacional y profesional en la Universidad Politécnica Salesiana} [Trabajo de titulación, Universidad Politécnica Salesiana]. Repositorio Institucional de la Universidad Politécnica Salesiana. \url{https://dspace.ups.edu.ec/handle/123456789/21345}
+
+Colegio Oficial de Psicólogos y Comisión Internacional de Tests. (2000). Directrices internacionales para el uso de los tests. \textit{Papeles del Psicólogo}, (77). \url{https://www.papelesdelpsicologo.es/resumen?pii=1000}
+
+Consejo Internacional de Archivos. (s. f.). \textit{Manual de documentos electrónicos} (Estudio 16). \url{https://www.ica.org/app/uploads/2024/01/ICA_Study-16-Electronic-records_ES.pdf}
+
+Constitución Política del Estado [CPE]. 7 de febrero de 2009 (Bolivia). \url{https://www.planificacion.gob.bo/uploads/marco-legal/nueva_constitucion_politica_del_estado.pdf}
+
+Decreto Supremo N.º 1793 de 2013. Reglamento para el Desarrollo de Tecnologías de Información y Comunicación. 13 de noviembre de 2013. Bolivia. \url{https://www.bcb.gob.bo/webdocs/normativa/2013\%20-\%20DS\%201793\%20-\%20Reglamenta\%20la\%20Ley\%20N\%C2\%B0\%20164.pdf}
+
+INFOCAL Cochabamba. (s. f.). \textit{¿Qué es la plataforma OVO?} \url{https://ovo.infocalcbba.edu.bo/que-es-la-plataforma-oev}
+
+Instituto Nacional de Estadística. (2025, 28 de agosto). \textit{INE presenta resultados del Censo 2024 que muestran la transformación demográfica y avances sociales en Bolivia}. \url{https://cpv2024.ine.gob.bo/index.php/ine-presenta-resultados-del-censo-2024-que-muestran-la-transformacion-demografica-y-avances-sociales-en-bolivia/}
+
+International Labour Organization. (2022). \textit{Policy guidance note: Digitalizing career guidance services}. \url{https://www.ilo.org/publications/policy-guidance-note-digitalizing-career-guidance-services}
+
+International Test Commission. (2005). \textit{International guidelines on computer-based and internet-delivered testing}. \url{https://www.intestcom.org/files/guideline_computer_based_testing.pdf}
+
+Ley N.º 070 de la Educación «Avelino Siñani - Elizardo Pérez». 20 de diciembre de 2010. Gaceta Oficial del Estado Plurinacional de Bolivia. \url{https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/ley_70-2010.pdf}
+
+Ley N.º 1322 de 1992. Ley de Derecho de Autor. 13 de abril de 1992. Bolivia. \url{https://www.senapi.gob.bo/normativas/leyes/ley-de-derecho-de-autor}
+
+Ley N.º 164 de 2011. Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación. 8 de agosto de 2011. Bolivia. \url{https://www.minedu.gob.bo/files/documentos-normativos/leyes/ley_164___ley_general_de_telecomunicaciones_tecnologias_de_informacin_y_comunicacion.pdf}
+
+Ley N.º 548 de 2014. Código Niña, Niño y Adolescente. 17 de julio de 2014. Gaceta Oficial del Estado Plurinacional de Bolivia N.º 0664. \url{https://www.gacetaoficialdebolivia.gob.bo/normas/descargarPdf/168770}
+
+Ministerio de Educación del Ecuador. (2023). \textit{Lineamientos para el período pedagógico de orientación vocacional y profesional}. \url{https://educacion.gob.ec/wp-content/uploads/downloads/2023/09/lineamientos-orientacion-vocacional-y-profesional.pdf}
+
+Ministerio de Educación. (2025). \textit{Memoria institucional 2024}. \url{https://www.minedu.gob.bo/files/publicaciones/unicom/publicaciones/2025/Memoria_Intitucional_2024_compressed.pdf}
+
+Molina Contreras, D. L. (2004). Concepto de orientación educativa: diversidad y aproximación. \textit{Revista Iberoamericana de Educación, 35}(1), 1–22. \url{https://doi.org/10.35362/rie3512924}
+
+Organisation for Economic Co-operation and Development. (2004). \textit{Career guidance and public policy: Bridging the gap}. OECD Publishing. \url{https://doi.org/10.1787/9789264105669-en}
+
+Organisation for Economic Co-operation and Development. (2024). \textit{Digital technologies in career guidance for youth: Opportunities and challenges} (OECD Education Policy Perspectives, No. 113). OECD Publishing. \url{https://doi.org/10.1787/c9ab23da-en}
+
+Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. (2023). \textit{Resumen del informe de seguimiento de la educación en el mundo 2023: Tecnología en la educación: ¿Una herramienta en los términos de quién?} \url{https://www.unesco.org/gem-report/sites/default/files/medias/fichiers/2023/07/7952\%20UNESCO\%20GEM\%202023\%20Summary_ES_Web.pdf}
+
+Organización para la Cooperación y el Desarrollo Económicos y Comisión Europea. (2006). \textit{Orientación profesional: Guía para responsables políticos}. Unión Europea. \url{https://doi.org/10.1787/9789264029835-es}
+
+Quispe Mamani, M. J. y Saucedo Mamani, E. (2025). La orientación vocacional y profesiográfica en la articulación entre la educación regular y educación superior. \textit{Franz Tamayo - Revista de Educación, 7}(20), 48–63. \url{https://doi.org/10.61287/revistafranztamayo.v.7i20.4}
+
+Sanabria Tames, J. G. (2004). \textit{Sistema inteligente para los tests de aptitudes diferenciales DAT forma T} [Perfil de Proyecto de Grado, Universidad Mayor de San Simón]. \url{https://www.cs.umss.edu.bo/rep_tesis.jsp?codigo=400}
+
+Sanginés Vicuña, V. I. (2023). \textit{Diseño e implementación de una aplicación web responsive que permita automatizar el proceso de orientación vocacional y promoción de carreras universitarias en Ecuador para estudiantes secundarios en Riobamba} [Tesis de grado, Universidad Técnica Particular de Loja]. Repositorio Institucional de la Universidad Técnica Particular de Loja. \url{https://dspace.utpl.edu.ec/handle/123456789/51786}
+
+Soto Chávez, A. y Heredia Arancibia, E. (2023). Test vocacional para estudiantes bachilleres. En \textit{Cuaderno de resúmenes 2023} (p. 211). Universidad Privada Franz Tamayo. \url{https://unifranz.edu.bo/wp-content/uploads/2024/06/Cuaderno-de-Resumenes-2023.pdf}
+
+Universidad Mayor de San Simón. (2022). \textit{Manual test de orientación vocacional (intereses y aptitudes)}. Dirección de Interacción Social Universitaria. \url{https://disu.umss.edu.bo/wp-content/uploads/2022/09/Manual-Test-Orientacion-Vocacional.pdf}
+
+Universidad Mayor de San Simón. (s. f.). \textit{Portal Estadístico San Simón (UMSS STAT)}. Recuperado el 30 de noviembre de 2026, de \url{https://umssstat.umss.edu.bo/}
+
+Universidad Nacional Autónoma de México. (s. f.). \textit{Infórmate para tomar mejores decisiones: Oferta académica}. UNAMORIENTA. \url{https://orienta.unam.mx/UNAMORIENTA/htmls/Informate_OfertAcademica.html}
+
+Villalobos Veliz, L. del C., Hernández Fernández, B. y Guevara Alburqueque, L. B. (2026). Orientación vocacional: Factores en la elección de una carrera profesional. \textit{Educação \& Realidade, 51}. \url{https://doi.org/10.1590/2175-6236146886vs01}
+% Quitada por no citarse en el texto (APA). Si se cita, volver a agregar:
+% Norzagaray Benitez, C. C., Maytorena Salazar, E. y Montaño Bojórquez, A. (2011). Congruencia entre intereses, aptitudes y elección de carrera. \textit{Revista Mexicana de Orientación Educativa, 8}(21). \url{https://pepsic.scielo.org/scielo.php?pid=S1665-75272011000200005&script=sci_arttext}
+\end{hangparas}
+
+\chapter*{ANEXOS}
+\addcontentsline{toc}{chapter}{ANEXOS}
+
+\pendiente{Incorporar instrumentos utilizados, registros y otros respaldos pertinentes.}
+
+\chapter*{FICHA DOCUMENTAL}
+\addcontentsline{toc}{chapter}{FICHA DOCUMENTAL}
+
+\pendiente{Pendiente de completar conforme al formato institucional.}
+
+\end{document}

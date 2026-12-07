@@ -1,0 +1,3 @@
+# LaTeX: solo se versionan los .tex y las imágenes
+build/
+pdf/

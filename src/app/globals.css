@@ -1,26 +1,151 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Sin tema oscuro por ahora: las variantes dark: solo aplican con la clase .dark. */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-primary-hover: var(--primary-hover);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-umss-blue-50: var(--umss-blue-50);
+  --color-umss-blue-100: var(--umss-blue-100);
+  --color-umss-blue-200: var(--umss-blue-200);
+  --color-umss-blue-600: var(--umss-blue-600);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 4px 16px -4px rgb(0 55 112 / 0.18);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* ── Colores oficiales UMSS ─────────────────────────────── */
+  --umss-blue: #003770;
+  --umss-blue-hover: #00264d;
+  --umss-red: #e30613;
+  --umss-red-hover: #b8050f;
+  --umss-white: #ffffff;
+
+  /* Variantes del azul para superficies y estados */
+  --umss-blue-50: #eef3f9;
+  --umss-blue-100: #dbe6f2;
+  --umss-blue-200: #b7cce4;
+  --umss-blue-600: #1b4f86;
+
+  /* ── Neutros de la interfaz ─────────────────────────────── */
+  --bg-surface: #f4f6f9;
+  --border-color: #d9e1e8;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+
+  /* ── Tokens semánticos (los usan shadcn/ui y Tailwind) ──── */
+  --background: var(--bg-surface);
+  --foreground: var(--text-main);
+  --card: var(--umss-white);
+  --card-foreground: var(--text-main);
+  --popover: var(--umss-white);
+  --popover-foreground: var(--text-main);
+  --primary: var(--umss-blue);
+  --primary-hover: var(--umss-blue-hover);
+  --primary-foreground: var(--umss-white);
+  --secondary: var(--umss-blue-50);
+  --secondary-foreground: var(--umss-blue);
+  --muted: #eef1f5;
+  --muted-foreground: var(--text-muted);
+  --accent: var(--umss-blue-50);
+  --accent-foreground: var(--umss-blue);
+  --destructive: var(--umss-red);
+  --destructive-hover: var(--umss-red-hover);
+  --brand-accent: var(--umss-red);
+  --success: #0f7a4d;
+  --success-soft: #e7f5ee;
+  --warning: #9a5b00;
+  --warning-soft: #fdf3e2;
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--umss-blue-600);
+  --chart-1: var(--umss-blue);
+  --chart-2: var(--umss-blue-600);
+  --chart-3: #5b86b8;
+  --chart-4: var(--umss-blue-200);
+  --chart-5: var(--umss-red);
+  --radius: 0.625rem;
+
+  /* Barra lateral del evaluador: azul institucional */
+  --sidebar: var(--umss-blue);
+  --sidebar-foreground: #c9d6e6;
+  --sidebar-primary: var(--umss-white);
+  --sidebar-primary-foreground: var(--umss-blue);
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: var(--umss-white);
+  --sidebar-border: rgb(255 255 255 / 0.12);
+  --sidebar-ring: var(--umss-blue-200);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Select nativo con flecha propia (accesible y rápido con listas largas). */
+  .select-nativo {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.6rem center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+    padding-right: 2rem;
+  }
 }

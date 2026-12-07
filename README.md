@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vocacional
 
-## Getting Started
+Aplicación full-stack con Next.js (App Router) en un único proyecto: monolito modular con frontend, backend y código compartido separados por carpetas.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 24+
+- pnpm 11+
+- PostgreSQL 16+
+- Google Chrome (lo usa Playwright para las pruebas e2e)
+
+## Puesta en marcha
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # completa DATABASE_URL
+createdb -U postgres vocacional   # crea la base (pide la contraseña de postgres)
+pnpm db:migrate              # crea las tablas
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Base de datos local de desarrollo (opcional)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+En lugar de usar el Postgres del sistema, se puede usar una instancia propia del proyecto en `.data/postgres` (ignorada por git, puerto 5433, solo acepta conexiones de `localhost`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+initdb -D .data/postgres -U vocacional --auth=trust -E UTF8 --locale=C   # solo la primera vez
+pnpm db:start
+createdb -h localhost -p 5433 -U vocacional vocacional                   # solo la primera vez
+# .env.local → DATABASE_URL=postgres://vocacional@localhost:5433/vocacional
+pnpm db:migrate
+```
 
-## Learn More
+`pnpm db:stop` la detiene. Después de reiniciar el equipo hay que volver a ejecutar `pnpm db:start`.
 
-To learn more about Next.js, take a look at the following resources:
+Comprobación de salud: `GET /api/health` responde `200` si la base de datos está disponible y `503` si no.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script                            | Uso                                  |
+| --------------------------------- | ------------------------------------ |
+| `pnpm dev` / `build` / `start`    | Desarrollo, compilación y producción |
+| `pnpm lint` / `typecheck`         | ESLint y TypeScript                  |
+| `pnpm format` / `format:check`    | Prettier                             |
+| `pnpm test` / `test:watch`        | Pruebas unitarias (Vitest)           |
+| `pnpm test:e2e`                   | Pruebas end-to-end (Playwright)      |
+| `pnpm db:generate` / `db:migrate` | Migraciones con Drizzle Kit          |
+| `pnpm db:studio`                  | Explorador de la base de datos       |
 
-## Deploy on Vercel
+## Estructura
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/        # Rutas, layouts y Route Handlers (puntos de entrada)
+├── frontend/   # Componentes, hooks y lógica de presentación
+├── backend/    # Configuración, base de datos y módulos de negocio (server-only)
+└── shared/     # Tipos, esquemas y utilidades usables en ambos lados
+tests/
+├── unit/       # Vitest
+└── e2e/        # Playwright
+```
