@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 
-import { Marca } from "@/frontend/components/shared/marca";
+import { Marca, PieCarrera } from "@/frontend/components/shared/marca";
 import { Navegacion } from "@/frontend/components/shared/navegacion";
 
 /** Marco de las pantallas del evaluador: barra lateral en escritorio, barra superior en móvil. */
@@ -21,10 +21,13 @@ export default function EvaluadorLayout({ children }: LayoutProps<"/">) {
           </p>
           <Navegacion orientacion="vertical" />
         </div>
-        <p className="mt-auto flex gap-2 rounded-lg border border-sidebar-border px-3 py-2.5 text-xs leading-relaxed text-sidebar-foreground">
-          <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          Uso local, sin inicio de sesión.
-        </p>
+        <div className="mt-auto flex flex-col gap-4">
+          <p className="flex gap-2 rounded-lg border border-sidebar-border px-3 py-2.5 text-xs leading-relaxed text-sidebar-foreground">
+            <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            Uso local, sin inicio de sesión.
+          </p>
+          <PieCarrera />
+        </div>
       </aside>
 
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 bg-sidebar px-4 lg:hidden">
