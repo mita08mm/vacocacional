@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, Check, Clock, GraduationCap, Type } from "lucide-react";
+import { Check, Clock, GraduationCap, Type } from "lucide-react";
 
 import { obtenerPrueba } from "@/backend/modules/pruebas/pruebas.service";
+import { EncabezadoPagina } from "@/frontend/components/shared/encabezado-pagina";
 import { AccionesPrueba } from "@/frontend/pruebas/acciones-prueba";
 import { EstadoBadge } from "@/frontend/pruebas/estado-badge";
-import { IconoTipo } from "@/frontend/pruebas/icono-tipo";
 import { ImagenPrueba } from "@/frontend/pruebas/imagen-prueba";
 import {
   ETIQUETA_TIPO_PRUEBA,
@@ -42,51 +41,108 @@ export default async function PruebaPage({ params }: PageProps<"/pruebas/[id]">)
 
   return (
     <main className="flex flex-col gap-6">
-      <Link
-        href="/pruebas"
-        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary"
-      >
-        <ArrowLeft className="size-4" /> Banco de pruebas
-      </Link>
+      <EncabezadoPagina
+        migas={[{ etiqueta: "Banco de pruebas", href: "/pruebas" }, { etiqueta: datos.nombre }]}
+        titulo={datos.nombre}
+        insignia={<EstadoBadge estado={prueba.estado} />}
+        descripcion={
+          <p className="flex flex-wrap gap-x-2">
+            {datos.sigla && (
+              <span className="font-mono font-medium text-foreground">{datos.sigla}</span>
+            )}
+            <span>{ETIQUETA_TIPO_PRUEBA[datos.tipo]}</span>
+            <span aria-hidden>·</span>
+            <span>
+              {datos.secciones.length}{" "}
+              {datos.secciones.length === 1 ? "sección" : "secciones"}
+            </span>
+            <span aria-hidden>·</span>
+            <span>{totalPreguntas} preguntas</span>
+            {datos.edadMinima != null && (
+              <>
+                <span aria-hidden>·</span>
+                <span>desde {datos.edadMinima} años</span>
+              </>
+            )}
+          </p>
+        }
+        acciones={<AccionesPrueba id={prueba.id} estado={prueba.estado} />}
+      />
 
-      <header className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-card sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 gap-4">
-          <IconoTipo tipo={datos.tipo} className="size-12" />
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                {datos.nombre}
-              </h1>
-              <EstadoBadge estado={prueba.estado} />
-            </div>
-            <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-muted-foreground">
-              {datos.sigla && (
-                <span className="font-mono font-medium text-foreground">
-                  {datos.sigla}
-                </span>
-              )}
-              <span>{ETIQUETA_TIPO_PRUEBA[datos.tipo]}</span>
-              <span aria-hidden>·</span>
-              <span>
-                {datos.secciones.length}{" "}
-                {datos.secciones.length === 1 ? "sección" : "secciones"}
-              </span>
-              <span aria-hidden>·</span>
-              <span>{totalPreguntas} preguntas</span>
-              {datos.edadMinima != null && (
-                <>
-                  <span aria-hidden>·</span>
-                  <span>desde {datos.edadMinima} años</span>
-                </>
-              )}
-            </p>
-          </div>
-        </div>
-        <AccionesPrueba id={prueba.id} estado={prueba.estado} />
-      </header>
+      {(datos.descripcion || datos.instrucciones) && (
+        <section className="grid gap-6 rounded-xl border bg-card p-5 text-sm shadow-card sm:p-6 md:grid-cols-2">
+          {datos.descripcion && (
+            <Bloque titulo="Descripción">{datos.descripcion}</Bloque>
+          )}
+          {datos.instrucciones && (
+            <Bloque titulo="Instrucciones para el evaluado">{datos.instrucciones}</Bloque>
+          )}
+        </section>
+      )}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="flex flex-col gap-4">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <aside className="flex flex-col gap-4 xl:sticky xl:top-40 xl:order-last xl:max-h-[calc(100dvh-11rem)] xl:overflow-y-auto">
+          {datos.secciones.length > 0 && (
+            <nav
+              aria-label="Secciones de la prueba"
+              className="hidden rounded-xl border bg-card p-3 shadow-card xl:block"
+            >
+              <h2 className="px-2 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Secciones
+              </h2>
+              <ol className="flex flex-col">
+                {datos.secciones.map((s, i) => (
+                  <li key={s.clave}>
+                    <a
+                      href={`#seccion-${i + 1}`}
+                      className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-umss-blue-50 hover:text-primary"
+                    >
+                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground">
+                        {i + 1}
+                      </span>
+                      <span className="flex-1 truncate">{s.titulo}</span>
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {s.items.filter((it) => !it.ejemplo).length}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <section className="rounded-xl border bg-card p-5 shadow-card">
+            <h2 className="text-sm font-semibold">Escalas</h2>
+            {datos.escalas.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Sin escalas: no se calcularán puntajes.
+              </p>
+            ) : (
+              <ul className="mt-3 flex flex-col gap-1">
+                {datos.escalas.map((e) => (
+                  <li
+                    key={e.clave}
+                    className="flex items-center gap-3 text-sm"
+                    title={e.descripcion || undefined}
+                  >
+                    <span className="flex h-7 min-w-9 items-center justify-center rounded-md bg-umss-blue-50 px-1.5 font-mono text-xs font-semibold text-primary">
+                      {e.codigo}
+                    </span>
+                    <span className="flex-1 truncate">{e.nombre}</span>
+                    <span className="flex flex-col items-end text-xs text-muted-foreground tabular-nums">
+                      <span>{usos.get(e.clave) ?? 0} preg.</span>
+                      {e.penalizacionError > 0 && (
+                        <span title="Fórmula del puntaje bruto">
+                          {formulaPuntaje(e.penalizacionError)}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </aside>
+        <div className="flex min-w-0 flex-col gap-4">
           {datos.secciones.length === 0 && (
             <p className="rounded-xl border border-dashed bg-card p-10 text-center text-sm text-muted-foreground">
               Esta prueba todavía no tiene secciones. Edítala para agregar preguntas.
@@ -95,7 +151,8 @@ export default async function PruebaPage({ params }: PageProps<"/pruebas/[id]">)
           {datos.secciones.map((s, i) => (
             <section
               key={s.clave}
-              className="overflow-hidden rounded-xl border bg-card shadow-card"
+              id={`seccion-${i + 1}`}
+              className="scroll-mt-44 overflow-hidden rounded-xl border bg-card shadow-card"
             >
               <div className="flex flex-wrap items-center gap-3 border-b bg-muted/40 px-5 py-3.5">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
@@ -255,51 +312,6 @@ export default async function PruebaPage({ params }: PageProps<"/pruebas/[id]">)
           ))}
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
-          {(datos.descripcion || datos.instrucciones) && (
-            <section className="flex flex-col gap-4 rounded-xl border bg-card p-5 text-sm shadow-card">
-              {datos.descripcion && (
-                <Bloque titulo="Descripción">{datos.descripcion}</Bloque>
-              )}
-              {datos.instrucciones && (
-                <Bloque titulo="Instrucciones para el evaluado">
-                  {datos.instrucciones}
-                </Bloque>
-              )}
-            </section>
-          )}
-          <section className="rounded-xl border bg-card p-5 shadow-card">
-            <h2 className="text-sm font-semibold">Escalas</h2>
-            {datos.escalas.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Sin escalas: no se calcularán puntajes.
-              </p>
-            ) : (
-              <ul className="mt-3 flex flex-col gap-1">
-                {datos.escalas.map((e) => (
-                  <li
-                    key={e.clave}
-                    className="flex items-center gap-3 text-sm"
-                    title={e.descripcion || undefined}
-                  >
-                    <span className="flex h-7 min-w-9 items-center justify-center rounded-md bg-umss-blue-50 px-1.5 font-mono text-xs font-semibold text-primary">
-                      {e.codigo}
-                    </span>
-                    <span className="flex-1 truncate">{e.nombre}</span>
-                    <span className="flex flex-col items-end text-xs text-muted-foreground tabular-nums">
-                      <span>{usos.get(e.clave) ?? 0} preg.</span>
-                      {e.penalizacionError > 0 && (
-                        <span title="Fórmula del puntaje bruto">
-                          {formulaPuntaje(e.penalizacionError)}
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </aside>
       </div>
     </main>
   );
@@ -339,7 +351,7 @@ function Bloque({ titulo, children }: { titulo: string; children: React.ReactNod
       <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         {titulo}
       </h2>
-      <p className="mt-1.5 leading-relaxed whitespace-pre-line">{children}</p>
+      <p className="mt-1.5 max-w-prose leading-relaxed whitespace-pre-line">{children}</p>
     </div>
   );
 }

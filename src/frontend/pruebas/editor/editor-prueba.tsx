@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
-  ArrowLeft,
   FileText,
   Plus,
   Ruler,
@@ -18,6 +17,7 @@ import { toast } from "sonner";
 import { guardarPruebaAction } from "@/backend/actions/pruebas.actions";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
+import { EncabezadoPagina } from "@/frontend/components/shared/encabezado-pagina";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { Textarea } from "@/frontend/components/ui/textarea";
 import {
@@ -51,6 +51,18 @@ export function EditorPrueba({ id, estado, inicial }: Props) {
   const [errores, setErrores] = useState<string[]>([]);
   const [guardando, startTransition] = useTransition();
   const [panel, setPanel] = useState<string>(PANEL_DATOS);
+  const listaRef = useRef<HTMLDivElement>(null);
+
+  // Mantiene visible la pestaña activa dentro de la franja (solo desplaza en horizontal).
+  useEffect(() => {
+    const lista = listaRef.current;
+    const activa = lista?.querySelector<HTMLElement>("[data-active]");
+    if (!lista || !activa) return;
+    const l = lista.getBoundingClientRect();
+    const a = activa.getBoundingClientRect();
+    if (a.left >= l.left && a.right <= l.right) return;
+    lista.scrollBy({ left: a.left - l.left - (l.width - a.width) / 2, behavior: "smooth" });
+  }, [panel]);
 
   // Avisar antes de cerrar o recargar la pestaña con cambios sin guardar.
   useEffect(() => {
@@ -154,40 +166,42 @@ export function EditorPrueba({ id, estado, inicial }: Props) {
 
   return (
     <main className="flex flex-col gap-6">
-      <div className="sticky top-14 z-10 -mx-4 -mt-6 flex flex-wrap items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:-mt-10 lg:px-10 lg:py-4">
-        <div className="min-w-0 flex-1">
-          <Link
-            href={id ? `/pruebas/${id}` : "/pruebas"}
-            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary"
-          >
-            <ArrowLeft className="size-3.5" />
-            {id ? "Volver a la prueba" : "Banco de pruebas"}
-          </Link>
-          <h1 className="truncate text-lg font-semibold tracking-tight">
-            {id ? inicial.nombre : "Nueva prueba"}
-          </h1>
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+      <EncabezadoPagina
+        migas={[
+          { etiqueta: "Banco de pruebas", href: "/pruebas" },
+          ...(id ? [{ etiqueta: inicial.nombre, href: `/pruebas/${id}` }] : []),
+          { etiqueta: id ? "Editar" : "Nueva prueba" },
+        ]}
+        titulo={id ? inicial.nombre : "Nueva prueba"}
+        insignia={
+          sucio && (
+            <span className="inline-flex animate-in items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-medium text-warning duration-200 fade-in motion-reduce:animate-none">
+              <span className="size-1.5 rounded-full bg-warning" aria-hidden />
+              Sin guardar
+            </span>
+          )
+        }
+        descripcion={
+          <>
             {prueba.escalas.length} escalas · {prueba.secciones.length} secciones ·{" "}
             {totalPreguntas} preguntas
-            {sucio && (
-              <span className="inline-flex items-center gap-1 font-medium text-warning">
-                <span className="size-1.5 rounded-full bg-warning" aria-hidden />
-                Cambios sin guardar
-              </span>
-            )}
-          </p>
-        </div>
-        <Link
-          href={id ? `/pruebas/${id}` : "/pruebas"}
-          className={buttonVariants({ variant: "ghost" })}
-        >
-          Cancelar
-        </Link>
-        <Button onClick={guardar} disabled={guardando}>
-          <Save data-icon="inline-start" />
-          {guardando ? "Guardando…" : "Guardar"}
-        </Button>
-      </div>
+          </>
+        }
+        acciones={
+          <>
+            <Link
+              href={id ? `/pruebas/${id}` : "/pruebas"}
+              className={buttonVariants({ variant: "ghost" })}
+            >
+              Cancelar
+            </Link>
+            <Button onClick={guardar} disabled={guardando}>
+              <Save data-icon="inline-start" />
+              {guardando ? "Guardando…" : "Guardar"}
+            </Button>
+          </>
+        }
+      />
 
       {estado === "publicada" && (
         <p className="flex items-start gap-2 rounded-lg border border-warning/25 bg-warning-soft px-4 py-3 text-sm text-warning">
@@ -216,14 +230,13 @@ export function EditorPrueba({ id, estado, inicial }: Props) {
       <Tabs
         value={panel}
         onValueChange={(v) => setPanel(String(v))}
-        orientation="vertical"
-        className="grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]"
+        className="flex flex-col gap-6"
       >
         <nav
           aria-label="Partes de la prueba"
-          className="flex flex-col gap-3 lg:sticky lg:top-28"
+          className="flex items-center gap-2 border-b pb-3"
         >
-          <TabsList className="flex h-auto w-full flex-row gap-1 overflow-x-auto bg-transparent p-0 lg:flex-col lg:overflow-visible">
+          <TabsList ref={listaRef} className="flex min-w-0 flex-1 justify-start gap-1 overflow-x-auto bg-transparent p-0 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] group-data-horizontal/tabs:h-auto">
             <EntradaNav
               valor={PANEL_DATOS}
               icono={<FileText />}
@@ -235,15 +248,13 @@ export function EditorPrueba({ id, estado, inicial }: Props) {
               etiqueta="Escalas"
               cuenta={prueba.escalas.length}
             />
-            <p className="hidden w-full px-3 pt-4 pb-1 text-left text-[11px] font-semibold tracking-wider text-muted-foreground uppercase lg:block">
-              Secciones
-            </p>
+            <span className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden />
             {prueba.secciones.map((s, i) => (
               <EntradaNav
                 key={s.clave}
                 valor={s.clave}
                 icono={
-                  <span className="flex size-5 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground group-data-active/entrada:bg-primary group-data-active/entrada:text-primary-foreground">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground transition-colors group-data-active/entrada:bg-primary group-data-active/entrada:text-primary-foreground">
                     {i + 1}
                   </span>
                 }
@@ -254,10 +265,13 @@ export function EditorPrueba({ id, estado, inicial }: Props) {
           </TabsList>
           <Button
             variant="outline"
-            className="w-full justify-start"
+            size="sm"
+            className="shrink-0"
             onClick={agregarSeccion}
+            aria-label="Agregar sección"
           >
-            <Plus data-icon="inline-start" /> Agregar sección
+            <Plus data-icon="inline-start" />
+            <span className="max-sm:hidden">Sección</span>
           </Button>
         </nav>
 
@@ -443,14 +457,14 @@ function EntradaNav({
   return (
     <TabsTrigger
       value={valor}
-      className="group/entrada h-9 flex-none justify-start gap-2.5 rounded-lg px-3 text-muted-foreground after:hidden hover:bg-umss-blue-50 hover:text-primary lg:w-full data-active:bg-card data-active:text-primary data-active:shadow-card"
+      className="group/entrada h-9 max-w-56 flex-none justify-start gap-2 rounded-lg px-3 text-muted-foreground after:hidden hover:bg-umss-blue-50 hover:text-primary data-active:bg-card data-active:text-primary data-active:shadow-card"
     >
       <span className="flex size-5 items-center justify-center [&_svg]:size-4">
         {icono}
       </span>
       <span className="truncate">{etiqueta}</span>
       {cuenta !== undefined && (
-        <span className="ml-auto pl-2 text-xs font-normal text-muted-foreground tabular-nums">
+        <span className="pl-1 text-xs font-normal text-muted-foreground tabular-nums">
           {cuenta}
         </span>
       )}

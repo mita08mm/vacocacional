@@ -30,23 +30,30 @@ export function EscudoCarrera({ className }: { className?: string }) {
 }
 
 /** Marca para la barra azul del evaluador. */
-export function Marca({ compacta = false }: { compacta?: boolean }) {
+export function Marca({
+  compacta = false,
+  soloLogo = false,
+}: {
+  compacta?: boolean;
+  soloLogo?: boolean;
+}) {
+  if (soloLogo) return <LogoPrograma className="size-10 ring-2 ring-white/80" />;
   return (
     <span className="flex min-w-0 items-center gap-3">
       <LogoPrograma
-        className={cn("ring-2 ring-white/80", compacta ? "size-9" : "size-12")}
+        className={cn("ring-2 ring-white/80", compacta ? "size-9" : "size-11")}
       />
       <span className="flex min-w-0 flex-col leading-tight">
         <span
           className={cn(
             "font-semibold text-white",
-            compacta ? "truncate" : "text-[15px]",
+            compacta ? "truncate" : "text-sm",
           )}
         >
           Gabinete Psicopedagógico
         </span>
         {!compacta && (
-          <span className="mt-0.5 text-xs text-sidebar-foreground">
+          <span className="mt-0.5 text-[11px] text-sidebar-foreground">
             Psicopedagogía y Desarrollo Humano
           </span>
         )}
@@ -56,12 +63,13 @@ export function Marca({ compacta = false }: { compacta?: boolean }) {
 }
 
 /** Pie de la barra lateral con el escudo de la carrera. */
-export function PieCarrera() {
+export function PieCarrera({ soloEscudo = false }: { soloEscudo?: boolean }) {
+  if (soloEscudo) return <EscudoCarrera className="size-9 ring-1 ring-white/25" />;
   return (
     <div className="flex items-center gap-3 border-t border-sidebar-border pt-4">
-      <EscudoCarrera className="size-11 ring-1 ring-white/25" />
-      <span className="flex min-w-0 flex-col text-xs leading-snug text-sidebar-foreground">
-        <span className="font-medium text-white">Carrera de Ciencias de la Educación</span>
+      <EscudoCarrera className="size-9 ring-1 ring-white/25" />
+      <span className="flex min-w-0 flex-col text-[11px] leading-snug text-sidebar-foreground">
+        <span className="text-xs font-medium text-white">Ciencias de la Educación</span>
         FHCE · UMSS
       </span>
     </div>

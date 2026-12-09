@@ -91,7 +91,7 @@ export function AccionesPrueba({ id, estado }: { id: string; estado: EstadoPrueb
   );
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 xl:shrink-0 xl:flex-nowrap">
       {estado === "borrador" && (
         <>
           <Button disabled={pendiente} onClick={publicar}>

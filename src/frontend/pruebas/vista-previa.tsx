@@ -89,7 +89,7 @@ export function VistaPrevia({ id, prueba }: { id: string; prueba: PruebaInput })
           href={`/pruebas/${id}`}
           className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-medium hover:bg-umss-blue-100"
         >
-          <ArrowLeft className="size-4" /> Salir
+          <X className="size-4" /> Salir
         </Link>
       </div>
 
@@ -223,39 +223,60 @@ function PasoSeccion(props: {
   return (
     <section className="flex flex-col gap-4">
       {enPractica ? (
-        <Practica
-          seccion={seccion}
-          numero={props.numero}
-          total={props.total}
-          ejemplos={ejemplos}
-          pideLetra={pideLetra}
-          letraInicial={props.letra}
-          onIniciar={props.onIniciar}
-        />
+        <>
+          <Practica
+            seccion={seccion}
+            numero={props.numero}
+            total={props.total}
+            ejemplos={ejemplos}
+            pideLetra={pideLetra}
+            letraInicial={props.letra}
+            onIniciar={props.onIniciar}
+          />
+          {props.onAnterior && (
+            <BarraInferior>
+              <Button variant="outline" size="lg" onClick={props.onAnterior}>
+                <ArrowLeft data-icon="inline-start" />
+                Sección anterior
+              </Button>
+            </BarraInferior>
+          )}
+        </>
       ) : (
         <Preguntas {...props} letra={seccion.letra ?? props.letra} />
       )}
-
-      <div className="sticky bottom-0 z-10 -mx-4 mt-2 flex gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur">
-        {props.onAnterior && (
-          <Button variant="outline" size="lg" onClick={props.onAnterior}>
-            <ArrowLeft data-icon="inline-start" />
-            Anterior
-          </Button>
-        )}
-        {!enPractica && (
-          <Button
-            size="lg"
-            className="ml-auto flex-1 sm:flex-none"
-            onClick={props.onSiguiente}
-          >
-            {props.esUltima ? "Terminar" : "Siguiente sección"}
-            {!props.esUltima && <ArrowRight data-icon="inline-end" />}
-          </Button>
-        )}
-      </div>
     </section>
   );
+}
+
+function BarraInferior({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sticky bottom-0 z-10 -mx-4 mt-2 flex items-center gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur">
+      {children}
+    </div>
+  );
+}
+
+/** Cuántas preguntas se muestran juntas: pocas si son con imágenes, una si es lista de palabras. */
+function tamanoBloque(seccion: SeccionInput) {
+  if (seccion.tipoRespuesta === "lista_palabras") return 1;
+  const conImagen = seccion.items.some(
+    (i) => i.imagen || i.opciones.some((o) => o.imagen),
+  );
+  if (conImagen) return 2;
+  if (seccion.tipoRespuesta === "texto_abierto") return 3;
+  return 5;
+}
+
+const RESPUESTA_UNICA = new Set(["opcion_unica", "si_no", "likert"]);
+
+function fueraDeVista(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  return r.top < 140 || r.bottom > window.innerHeight - 90;
+}
+
+function sinMovimiento() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function EncabezadoSeccion({
@@ -419,6 +440,9 @@ function Preguntas(props: {
   respuestas: Respuestas;
   onResponder: Responder;
   letra: string;
+  onAnterior?: () => void;
+  onSiguiente: () => void;
+  esUltima: boolean;
 }) {
   const { seccion, respuestas, onResponder } = props;
   const restante = useCuentaRegresiva(seccion.tiempoLimiteSeg);
@@ -426,6 +450,84 @@ function Preguntas(props: {
   const items = seccion.items.filter((i) => !i.ejemplo);
   const respondidas = items.filter((i) => estaRespondida(respuestas[i.clave])).length;
   const total = items.length;
+
+  const porBloque = tamanoBloque(seccion);
+  const bloques = Math.max(1, Math.ceil(total / porBloque));
+  const [bloque, setBloque] = useState(0);
+  const desde = bloque * porBloque;
+  const visibles = items.slice(desde, desde + porBloque);
+  const actual = agotado
+    ? undefined
+    : visibles.find((i) => !estaRespondida(respuestas[i.clave]));
+  const completo = (b: number) =>
+    items
+      .slice(b * porBloque, (b + 1) * porBloque)
+      .every((i) => estaRespondida(respuestas[i.clave]));
+
+  const irABloque = (b: number) => {
+    setBloque(b);
+    window.scrollTo({ top: 0, behavior: sinMovimiento() ? "auto" : "smooth" });
+  };
+  const ultimoBloque = bloque === bloques - 1;
+  const anterior = bloque > 0 ? () => irABloque(bloque - 1) : props.onAnterior;
+  const continuar = ultimoBloque ? props.onSiguiente : () => irABloque(bloque + 1);
+
+  // Al responder, la atención pasa sola a la siguiente pregunta sin responder del bloque;
+  // si ya no quedan, al botón para continuar.
+  const responder: Responder = (clave, valor) => {
+    onResponder(clave, valor);
+    if (!RESPUESTA_UNICA.has(seccion.tipoRespuesta)) return;
+    const i = visibles.findIndex((it) => it.clave === clave);
+    const siguiente = [...visibles.slice(i + 1), ...visibles.slice(0, i)].find(
+      (it) => !estaRespondida(respuestas[it.clave]),
+    );
+    requestAnimationFrame(() => {
+      const destino = siguiente
+        ? document.getElementById(`pregunta-${siguiente.clave}`)
+        : null;
+      if (destino && fueraDeVista(destino)) {
+        destino.scrollIntoView({
+          block: "center",
+          behavior: sinMovimiento() ? "auto" : "smooth",
+        });
+      } else if (!siguiente) {
+        document.getElementById("continuar")?.focus({ preventScroll: true });
+      }
+    });
+  };
+
+  // Atajos: 1–9 o la inicial de la opción (S/N) responden la pregunta actual; Enter continúa.
+  useEffect(() => {
+    const teclado = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const objetivo = e.target as HTMLElement;
+      const escribiendo =
+        objetivo.tagName === "TEXTAREA" ||
+        (objetivo.tagName === "INPUT" &&
+          !["radio", "checkbox"].includes((objetivo as HTMLInputElement).type));
+      if (escribiendo) return;
+      if (e.key === "Enter" && !actual && objetivo.tagName !== "BUTTON") {
+        e.preventDefault();
+        continuar();
+        return;
+      }
+      if (!actual || !RESPUESTA_UNICA.has(seccion.tipoRespuesta)) return;
+      const opciones = usaOpcionesComunes(seccion.tipoRespuesta)
+        ? seccion.opcionesComunes.map((o) => o.texto)
+        : actual.opciones.map((o) => o.texto);
+      let k = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : -1;
+      if (k < 0 && seccion.tipoRespuesta === "si_no") {
+        const letra = e.key.toLowerCase();
+        k = opciones.findIndex((t) => t.trim().toLowerCase().startsWith(letra));
+      }
+      if (k >= 0 && k < opciones.length) {
+        e.preventDefault();
+        responder(actual.clave, k);
+      }
+    };
+    window.addEventListener("keydown", teclado);
+    return () => window.removeEventListener("keydown", teclado);
+  });
 
   return (
     <>
@@ -437,9 +539,9 @@ function Preguntas(props: {
           restante !== null && (
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold tabular-nums",
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold tabular-nums transition-colors",
                 restante <= 30
-                  ? "bg-destructive text-white"
+                  ? "animate-pulse bg-destructive text-white motion-reduce:animate-none"
                   : "bg-umss-blue-50 text-primary",
               )}
               aria-live="polite"
@@ -461,7 +563,7 @@ function Preguntas(props: {
             aria-valuenow={respondidas}
           >
             <div
-              className="h-full rounded-full bg-primary transition-[width] duration-300"
+              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
               style={{ width: `${total ? (respondidas / total) * 100 : 0}%` }}
             />
           </div>
@@ -471,7 +573,7 @@ function Preguntas(props: {
         </div>
       </EncabezadoSeccion>
 
-      <Instrucciones texto={seccion.instrucciones} />
+      {bloque === 0 && <Instrucciones texto={seccion.instrucciones} />}
       {agotado && (
         <p
           role="alert"
@@ -482,21 +584,112 @@ function Preguntas(props: {
         </p>
       )}
 
-      <ol className="flex flex-col gap-3">
-        {items.map((item, i) => (
+      {bloques > 1 && (
+        <p className="text-xs font-medium text-muted-foreground">
+          {visibles.length === 1
+            ? `Pregunta ${desde + 1} de ${total}`
+            : `Preguntas ${desde + 1}–${desde + visibles.length} de ${total}`}
+        </p>
+      )}
+
+      <ol
+        key={bloque}
+        className="flex animate-in flex-col divide-y overflow-hidden rounded-2xl border bg-card shadow-card duration-300 fade-in slide-in-from-right-3 motion-reduce:animate-none"
+      >
+        {visibles.map((item, i) => (
           <Pregunta
             key={item.clave}
             item={item}
             seccion={seccion}
-            etiqueta={String(i + 1)}
+            etiqueta={String(desde + i + 1)}
             respuesta={respuestas[item.clave]}
-            onResponder={onResponder}
+            onResponder={responder}
             bloqueada={agotado}
             letra={props.letra}
+            variante="fila"
+            actual={actual?.clave === item.clave && visibles.length > 1}
           />
         ))}
       </ol>
+
+      {RESPUESTA_UNICA.has(seccion.tipoRespuesta) && !agotado && (
+        <p className="hidden text-center text-xs text-muted-foreground sm:block">
+          Atajos: <Tecla>1</Tecla>–<Tecla>{Math.min(9, maxOpciones(seccion))}</Tecla>
+          {seccion.tipoRespuesta === "si_no" && (
+            <>
+              {" "}o <Tecla>S</Tecla>/<Tecla>N</Tecla>
+            </>
+          )}{" "}
+          para responder · <Tecla>Enter</Tecla> para continuar
+        </p>
+      )}
+
+      <BarraInferior>
+        {anterior && (
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={anterior}
+            aria-label={bloque > 0 ? "Preguntas anteriores" : "Sección anterior"}
+          >
+            <ArrowLeft data-icon="inline-start" />
+            <span className="max-sm:sr-only">Anterior</span>
+          </Button>
+        )}
+        {bloques > 1 && (
+          <ol
+            aria-label="Bloques de preguntas"
+            className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1.5"
+          >
+            {Array.from({ length: bloques }, (_, b) => (
+              <li key={b}>
+                <button
+                  type="button"
+                  onClick={() => irABloque(b)}
+                  aria-label={`Bloque ${b + 1}${completo(b) ? ", completo" : ""}`}
+                  aria-current={b === bloque ? "step" : undefined}
+                  className={cn(
+                    "block h-2 rounded-full transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    b === bloque
+                      ? "w-6 bg-primary"
+                      : completo(b)
+                        ? "w-2 bg-primary/50 hover:bg-primary/70"
+                        : "w-2 bg-border hover:bg-umss-blue-200",
+                  )}
+                />
+              </li>
+            ))}
+          </ol>
+        )}
+        <Button
+          id="continuar"
+          size="lg"
+          className={cn(
+            "ml-auto transition-shadow",
+            bloques <= 1 && "flex-1 sm:flex-none",
+            !actual && "ring-4 ring-umss-blue-100",
+          )}
+          onClick={continuar}
+        >
+          {!ultimoBloque ? "Continuar" : props.esUltima ? "Terminar" : "Siguiente sección"}
+          {!(ultimoBloque && props.esUltima) && <ArrowRight data-icon="inline-end" />}
+        </Button>
+      </BarraInferior>
     </>
+  );
+}
+
+function maxOpciones(seccion: SeccionInput) {
+  return usaOpcionesComunes(seccion.tipoRespuesta)
+    ? seccion.opcionesComunes.length
+    : Math.max(0, ...seccion.items.map((i) => i.opciones.length));
+}
+
+function Tecla({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="rounded border bg-card px-1 py-px font-sans text-[11px] font-medium text-foreground">
+      {children}
+    </kbd>
   );
 }
 
@@ -510,6 +703,8 @@ function Pregunta({
   retroalimentacion = false,
   letra,
   pie,
+  variante = "tarjeta",
+  actual = false,
 }: {
   item: ItemInput;
   seccion: SeccionInput;
@@ -521,6 +716,10 @@ function Pregunta({
   retroalimentacion?: boolean;
   letra: string;
   pie?: React.ReactNode;
+  /** tarjeta: ejemplos de práctica; fila: pregunta dentro del bloque. */
+  variante?: "tarjeta" | "fila";
+  /** La siguiente pregunta por responder del bloque. */
+  actual?: boolean;
 }) {
   const tipo = seccion.tipoRespuesta;
   const respondida = estaRespondida(respuesta);
@@ -551,37 +750,78 @@ function Pregunta({
     }
   }
 
+  const fila = variante === "fila";
+  // Sí/No en fila: la pregunta a la izquierda y las dos respuestas a la derecha.
+  const enLinea = fila && tipo === "si_no" && !conImagenes && !item.imagen;
+  const insignia = (
+    <span
+      className={cn(
+        "flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-semibold transition-colors duration-200",
+        item.ejemplo
+          ? "bg-warning-soft text-warning"
+          : respondida
+            ? "bg-primary text-primary-foreground"
+            : actual
+              ? "bg-umss-blue-100 text-primary"
+              : "bg-muted text-muted-foreground",
+      )}
+      aria-hidden
+    >
+      {respondida && !item.ejemplo ? (
+        <Check className="size-3.5 animate-in duration-200 zoom-in-50 motion-reduce:animate-none" />
+      ) : (
+        etiqueta
+      )}
+    </span>
+  );
+  const texto = item.enunciado ? (
+    <span className="pt-0.5">{item.enunciado}</span>
+  ) : item.ejemplo ? (
+    <span className="pt-0.5">Ejemplo</span>
+  ) : null;
+
   return (
     <li
+      id={`pregunta-${item.clave}`}
+      aria-current={actual ? "step" : undefined}
       className={cn(
-        "rounded-2xl border bg-card p-4 shadow-card sm:p-5",
+        fila
+          ? "relative scroll-mt-40 px-4 py-5 transition-colors duration-300 sm:px-6"
+          : "rounded-2xl border bg-card p-4 shadow-card sm:p-5",
+        fila &&
+          actual &&
+          "bg-umss-blue-50/50 before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-primary",
         item.ejemplo && "border-warning/30",
       )}
     >
-      <fieldset disabled={bloqueada} className="flex flex-col gap-4">
-        <legend className="mb-4 flex gap-3 text-base leading-snug font-medium">
-          <span
-            className={cn(
-              "flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-semibold transition-colors",
-              item.ejemplo
-                ? "bg-warning-soft text-warning"
-                : respondida
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground",
-            )}
-            aria-hidden
-          >
-            {respondida && !item.ejemplo ? <Check className="size-3.5" /> : etiqueta}
-          </span>
-          {item.enunciado ? (
-            <span className="pt-0.5">{item.enunciado}</span>
-          ) : item.ejemplo ? (
-            <span className="pt-0.5">Ejemplo</span>
-          ) : (
+      <fieldset
+        disabled={bloqueada}
+        className={cn(
+          "flex min-w-0 flex-col gap-4",
+          enLinea && "sm:flex-row sm:items-center sm:gap-6",
+        )}
+      >
+        <legend
+          className={cn(
+            "mb-4 flex gap-3 text-base leading-snug font-medium",
+            enLinea && "sr-only",
+          )}
+        >
+          {insignia}
+          {texto ?? (
             // Pregunta solo con imagen: el nombre queda para lectores de pantalla.
             <span className="sr-only">Pregunta {etiqueta}</span>
           )}
         </legend>
+        {enLinea && (
+          <div
+            aria-hidden
+            className="flex flex-1 gap-3 text-base leading-snug font-medium"
+          >
+            {insignia}
+            {texto}
+          </div>
+        )}
 
         {item.imagen && (
           <ImagenPrueba
@@ -612,8 +852,13 @@ function Pregunta({
               conImagenes
                 ? "grid-cols-2 sm:grid-cols-3"
                 : tipo === "si_no"
-                  ? "grid-cols-2"
-                  : "grid-cols-1",
+                  ? cn("grid-cols-2", enLinea && "sm:w-56 sm:shrink-0")
+                  : cn(
+                      "grid-cols-1",
+                      opciones.length >= 4 &&
+                        opciones.every((o) => o.texto.length <= 28) &&
+                        "sm:grid-cols-2",
+                    ),
               tipo === "likert" &&
                 opciones.length <= 5 &&
                 "sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]",
@@ -631,7 +876,7 @@ function Pregunta({
                 <label
                   key={k}
                   className={cn(
-                    "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-[15px] transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/40 has-disabled:cursor-not-allowed",
+                    "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-[15px] transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] has-focus-visible:ring-3 motion-reduce:active:scale-100 has-focus-visible:ring-ring/40 has-disabled:cursor-not-allowed",
                     !retroalimentacion && "has-disabled:opacity-60",
                     o.imagen && "flex-col items-start",
                     marcarClave
@@ -675,7 +920,7 @@ function Pregunta({
                         (multiple ? (
                           <Check className="size-3.5" strokeWidth={3} />
                         ) : (
-                          <span className="size-2.5 rounded-full bg-current" />
+                          <span className="size-2.5 animate-in rounded-full bg-current duration-150 zoom-in-0 motion-reduce:animate-none" />
                         ))}
                     </span>
                     {!comunes && (

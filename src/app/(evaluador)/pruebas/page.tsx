@@ -25,9 +25,9 @@ export default async function PruebasPage({ searchParams }: PageProps<"/pruebas"
   const lista = await listarPruebas({ archivadas, busqueda });
 
   return (
-    <main className="flex flex-col gap-8">
+    <main className="flex flex-col gap-6">
       <EncabezadoPagina
-        antetitulo="Evaluación"
+        migas={[{ etiqueta: "Banco de pruebas" }]}
         titulo="Banco de pruebas"
         descripcion="Los instrumentos que el Gabinete carga, revisa y publica para aplicarlos."
         acciones={
@@ -81,7 +81,7 @@ export default async function PruebasPage({ searchParams }: PageProps<"/pruebas"
                 <th className="hidden px-4 py-2.5 text-right font-medium sm:table-cell">
                   Preguntas
                 </th>
-                <th className="px-4 py-2.5 font-medium">Estado</th>
+                <th className="hidden px-4 py-2.5 font-medium sm:table-cell">Estado</th>
                 <th className="hidden px-4 py-2.5 font-medium lg:table-cell">
                   Actualizada
                 </th>
@@ -104,13 +104,14 @@ export default async function PruebasPage({ searchParams }: PageProps<"/pruebas"
                         >
                           {p.nombre}
                         </Link>
-                        <p className="truncate text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground sm:truncate">
                           {p.sigla && <span className="font-mono">{p.sigla} · </span>}
                           <span className="md:hidden">
                             {ETIQUETA_TIPO_PRUEBA[p.tipo]} ·{" "}
                           </span>
                           {p.secciones} {p.secciones === 1 ? "sección" : "secciones"}
                         </p>
+                        <EstadoBadge estado={p.estado} className="mt-1.5 sm:hidden" />
                       </div>
                     </div>
                   </td>
@@ -120,7 +121,7 @@ export default async function PruebasPage({ searchParams }: PageProps<"/pruebas"
                   <td className="hidden px-4 py-3.5 text-right font-medium tabular-nums sm:table-cell">
                     {p.preguntas}
                   </td>
-                  <td className="py-3.5 pr-4 pl-2 sm:px-4">
+                  <td className="hidden px-4 py-3.5 sm:table-cell">
                     <EstadoBadge estado={p.estado} />
                   </td>
                   <td className="hidden px-4 py-3.5 text-muted-foreground lg:table-cell">
